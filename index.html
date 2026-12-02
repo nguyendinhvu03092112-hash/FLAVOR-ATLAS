@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FLAVOR ATLAS • Triển Lãm Tin Học 9 — Nguyễn Đình Vũ (9/1)</title>
+
+  <!-- Google Fonts: Newsreader (Claude Editorial Serif), Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — GOLDEN-HOUR LUMINOUS PAPER × APPLE VISION LIQUID GLASS
+       ========================================================================== */
+    :root {
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-editorial: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    /* LIGHT MODE (DEFAULT): CLAUDE WARM PAPER × LUMINOUS GOLDEN-HOUR GLASS */
+    [data-theme="light"] {
+      --bg-canvas: #FAF6F0;
+      --bg-mesh-a: rgba(234, 122, 82, 0.30);
+      --bg-mesh-b: rgba(251, 191, 36, 0.25);
+      --bg-mesh-c: rgba(244, 114, 182, 0.16);
+      --bg-mesh-d: rgba(20, 184, 166, 0.15);
+      --dot-color: rgba(120, 88, 66, 0.09);
+
+      --accent-primary: #C85A32;
+      --accent-primary-bright: #EA7A52;
+      --accent-amber: #C26D0B;
+      --accent-emerald: #0F766E;
+      --accent-rose: #BE123C;
+      --accent-violet: #6D28D9;
+
+      --glass-surface: rgba(255, 253, 249, 0.78);
+      --glass-surface-elevated: rgba(255, 254, 251, 0.93);
+      --glass-rail: rgba(255, 252, 248, 0.88);
+      --glass-border: rgba(178, 126, 92, 0.20);
+      --glass-border-strong: rgba(154, 100, 66, 0.30);
+      --glass-specular: inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 0 rgba(200, 90, 50, 0.06);
+      --glass-shadow: 0 20px 50px -16px rgba(154, 82, 42, 0.14), 0 4px 16px -4px rgba(28, 25, 23, 0.05);
+      --glow-aura: 0 0 46px -8px rgba(234, 122, 82, 0.34);
+
+      --text-primary: #171412;
+      --text-secondary: #3C342E;
+      --text-muted: #6C6158;
+      --surface-subtle: rgba(200, 90, 50, 0.07);
+      --input-bg: rgba(255, 255, 255, 0.96);
+
+      --btn-primary-bg: linear-gradient(135deg, #1E1916 0%, #3E271E 100%);
+      --btn-primary-hover: linear-gradient(135deg, #D96B43 0%, #B84922 100%);
+      --btn-primary-text: #FFFFFF;
+      --active-pill-bg: linear-gradient(135deg, #1E1916 0%, #3E271E 100%);
+      --active-pill-text: #FFFFFF;
+
+      --zine-paper: #FFFDF8;
+      --zine-ink: #171412;
+      --zine-rule: rgba(154, 102, 68, 0.20);
+      --cable-stroke: rgba(180, 96, 56, 0.42);
+    }
+
+    /* DARK MODE TOGGLE: OBSIDIAN STUDIO (WARM CHARCOAL) */
+    [data-theme="obsidian"] {
+      --bg-canvas: #0E0C0A;
+      --bg-mesh-a: rgba(234, 122, 82, 0.25);
+      --bg-mesh-b: rgba(245, 158, 11, 0.18);
+      --bg-mesh-c: rgba(244, 114, 182, 0.14);
+      --bg-mesh-d: rgba(45, 212, 191, 0.14);
+      --dot-color: rgba(255, 235, 215, 0.07);
+
+      --accent-primary: #EE8867;
+      --accent-primary-bright: #F7A589;
+      --accent-amber: #FBBF24;
+      --accent-emerald: #2DD4BF;
+      --accent-rose: #FB7185;
+      --accent-violet: #A78BFA;
+
+      --glass-surface: rgba(28, 24, 21, 0.74);
+      --glass-surface-elevated: rgba(38, 33, 29, 0.90);
+      --glass-rail: rgba(24, 21, 18, 0.88);
+      --glass-border: rgba(255, 224, 198, 0.14);
+      --glass-border-strong: rgba(255, 224, 198, 0.25);
+      --glass-specular: inset 0 1px 0 0 rgba(255, 245, 235, 0.18), inset 0 -1px 0 0 rgba(255, 255, 255, 0.03);
+      --glass-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.72), 0 4px 18px -2px rgba(0, 0, 0, 0.5);
+      --glow-aura: 0 0 54px -10px rgba(238, 136, 103, 0.36);
+
+      --text-primary: #FAF7F2;
+      --text-secondary: #D9D0C7;
+      --text-muted: #A1968B;
+      --surface-subtle: rgba(255, 235, 215, 0.07);
+      --input-bg: rgba(18, 16, 14, 0.92);
+
+      --btn-primary-bg: linear-gradient(135deg, #E87D59 0%, #C85A32 100%);
+      --btn-primary-hover: linear-gradient(135deg, #F39675 0%, #D96940 100%);
+      --btn-primary-text: #FFFFFF;
+      --active-pill-bg: linear-gradient(135deg, #E87D59 0%, #C85A32 100%);
+      --active-pill-text: #FFFFFF;
+
+      --zine-paper: #191613;
+      --zine-ink: #FAF7F2;
+      --zine-rule: rgba(255, 224, 198, 0.16);
+      --cable-stroke: rgba(238, 166, 128, 0.44);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    .font-editorial { font-family: var(--font-editorial); letter-spacing: -0.02em; font-weight: 700; }
+    .font-mono-tech { font-family: var(--font-mono); }
+
+    /* ==========================================================================
+       2. DREAMY ATMOSPHERIC BACKGROUND & LUMINOUS EFFECTS
+       ========================================================================== */
+    .spatial-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .spatial-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+    }
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      will-change: transform;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    .orb-a { width: 620px; height: 620px; top: -180px; left: -120px; background: var(--bg-mesh-a); }
+    .orb-b { width: 660px; height: 660px; top: 8%; right: -180px; background: var(--bg-mesh-b); animation-delay: -6s; animation-duration: 24s; }
+    .orb-c { width: 540px; height: 540px; bottom: -160px; left: 20%; background: var(--bg-mesh-c); animation-delay: -11s; animation-duration: 22s; }
+    .orb-d { width: 480px; height: 480px; bottom: 10%; right: 14%; background: var(--bg-mesh-d); animation-delay: -15s; animation-duration: 26s; }
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(34px, -22px, 0) scale(1.08); }
+      100% { transform: translate3d(-22px, 30px, 0) scale(1.03); }
+    }
+
+    /* Warm Golden-Hour Shimmering Text */
+    .luminous-text {
+      background: linear-gradient(125deg, #C85A32 0%, #E67E22 45%, #B45309 75%, #C85A32 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerGradient 7s ease-in-out infinite;
+    }
+    [data-theme="obsidian"] .luminous-text {
+      background: linear-gradient(125deg, #F7A589 0%, #FBBF24 48%, #FB7185 82%, #F7A589 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @keyframes shimmerGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Ambient Photo Bloom Halo */
+    .photo-bloom-wrap { position: relative; }
+    .photo-bloom-bg {
+      position: absolute;
+      inset: -12px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(42px) saturate(165%) brightness(1.08);
+      opacity: 0.42;
+      z-index: 0;
+      border-radius: 36px;
+      pointer-events: none;
+      transition: background-image 0.8s ease;
+      transform: scale(0.96);
+    }
+
+    /* Liquid Glass Surfaces */
+    .vision-glass {
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      position: relative;
+      transition: transform 0.35s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .vision-glass:hover {
+      border-color: var(--glass-border-strong);
+      box-shadow: var(--glass-shadow), var(--glass-specular), var(--glow-aura);
+    }
+    .vision-glass-strong {
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(28px) saturate(175%);
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+    }
+
+    /* Luminous Iridescent Rim */
+    .luminous-ring { position: relative; }
+    .luminous-ring::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(234,122,82,0.46), rgba(251,191,36,0.42), rgba(255,255,255,0.72));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 3;
+    }
+    [data-theme="obsidian"] .luminous-ring::after {
+      background: linear-gradient(135deg, rgba(255,240,225,0.34), rgba(238,136,103,0.45), rgba(251,191,36,0.30), rgba(255,240,225,0.16));
+    }
+
+    /* Tactile Buttons */
+    .v-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: 1.5px solid var(--glass-border-strong);
+      background: var(--glass-surface-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-spring);
+      white-space: nowrap;
+    }
+    .v-btn:hover { transform: translateY(-2px); border-color: var(--accent-primary); }
+    .v-btn:active { transform: scale(0.97); }
+    .v-btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: transparent;
+      box-shadow: 0 12px 26px -8px rgba(200, 90, 50, 0.42);
+    }
+    .v-btn-primary:hover {
+      background: var(--btn-primary-hover);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       3. NAVIGATION RAIL (DESKTOP LEFT) & FLOATING GLASS DOCK (MOBILE BOTTOM)
+       ========================================================================== */
+    .vision-rail {
+      position: fixed;
+      z-index: 90;
+      background: var(--glass-rail);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1.5px solid var(--glass-border-strong);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+    }
+    /* Mobile Bottom Floating Dock */
+    @media (max-width: 1023px) {
+      .vision-rail {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        border-radius: 26px;
+        padding: 6px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+      .main-workspace {
+        padding: 14px 14px 104px 14px;
+      }
+    }
+    /* Desktop Left Spatial Rail */
+    @media (min-width: 1024px) {
+      .vision-rail {
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 82px;
+        border-radius: 34px;
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .main-workspace {
+        padding: 22px 28px 56px 124px;
+        max-width: 1580px;
+        margin: 0 auto;
+      }
+    }
+
+    .rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: all 0.25s var(--ease-spring);
+      min-width: 58px;
+    }
+    .rail-item:hover { color: var(--text-primary); background: var(--surface-subtle); }
+    .rail-item.active {
+      background: var(--active-pill-bg);
+      color: var(--active-pill-text);
+      box-shadow: 0 10px 22px -6px rgba(200, 90, 50, 0.45);
+    }
+
+    /* Tab Visibility & Entrance */
+    .tab-view { display: none; animation: tabRise 0.42s var(--ease-spring); }
+    .tab-view.active { display: block; }
+    @keyframes tabRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Infinite Marquee */
+    .marquee-wrap { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .marquee-track { display: flex; gap: 14px; width: max-content; animation: marqueeScroll 42s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 3D Flipbook Editorial Zine */
+    .zine-stage { perspective: 1800px; }
+    .zine-book {
+      background: var(--zine-paper);
+      color: var(--zine-ink);
+      border: 1.5px solid var(--zine-rule);
+      box-shadow: 0 28px 60px -18px rgba(28, 25, 23, 0.22);
+      transform-style: preserve-3d;
+      transition: transform 0.55s var(--ease-spring), opacity 0.35s ease;
+    }
+    .zine-book.turning-next { transform: rotateY(-12deg) scale(0.98); opacity: 0.72; }
+    .zine-book.turning-prev { transform: rotateY(12deg) scale(0.98); opacity: 0.72; }
+
+    /* 3D Memory Cards */
+    .mem-card { perspective: 900px; cursor: pointer; }
+    .mem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s var(--ease-spring);
+    }
+    .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .mem-back { transform: rotateY(180deg); }
+
+    /* Slide-over Meal Tray Drawer & Presenter Bar */
+    .tray-drawer {
+      transform: translateX(108%);
+      transition: transform 0.4s var(--ease-spring);
+    }
+    .tray-drawer.open { transform: translateX(0); }
+    .presenter-bar {
+      transform: translate(-50%, 140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s var(--ease-spring);
+    }
+    .presenter-bar.open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Toast Notification */
+    #toastBox {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      transition: all 0.35s var(--ease-spring);
+      pointer-events: none;
+    }
+    #toastBox.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Line Clamping Utilities */
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Print Rules for Tạp Chí PDF */
+    @media print {
+      .vision-rail, .topbar-chrome, .no-print, #presenterBar, #mealTrayDrawer { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .main-workspace { padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Atmospheric Golden-Hour Background Layers -->
+  <div class="spatial-backdrop">
+    <div class="aurora-orb orb-a"></div>
+    <div class="aurora-orb orb-b"></div>
+    <div class="aurora-orb orb-c"></div>
+    <div class="aurora-orb orb-d"></div>
+  </div>
+  <div class="spatial-grid"></div>
+  <canvas id="luminousCanvas" class="fixed inset-0 pointer-events-none z-[-1]"></canvas>
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[220]"></canvas>
+
+  <!-- Floating Navigation Rail (Left on Desktop, Bottom Dock on Mobile) -->
+  <nav class="vision-rail no-print" aria-label="Điều hướng chính">
+    <button class="rail-item active" data-tab="landing" onclick="switchTab('landing')" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Khám phá</span>
+    </button>
+    <button class="rail-item" data-tab="mindmap" onclick="switchTab('mindmap')" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg>
+      <span>Sơ đồ</span>
+    </button>
+    <button class="rail-item" data-tab="gallery" onclick="switchTab('gallery')" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Triển lãm</span>
+    </button>
+    <button class="rail-item" data-tab="sheet" onclick="switchTab('sheet')" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <span>Bảng tính</span>
+    </button>
+    <button class="rail-item" data-tab="games" onclick="switchTab('games')" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4m-2-2v4"/><circle cx="15.5" cy="10.5" r="1"/><circle cx="17.5" cy="13.5" r="1"/></svg>
+      <span>Trò chơi</span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <div class="main-workspace">
+    <!-- Top Floating Glass Chrome Header -->
+    <header class="topbar-chrome vision-glass rounded-[24px] px-4 sm:px-6 py-3 mb-7 flex flex-wrap items-center justify-between gap-3 no-print">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('landing')">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white font-editorial text-xl shadow-md" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">F</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight">FLAVOR ATLAS</span>
+            <span class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full hidden sm:inline" style="background: rgba(200,90,50,0.13); color: var(--accent-primary);">BÀI 7 • TIN HỌC 9</span>
+          </div>
+          <div class="text-xs font-semibold" style="color: var(--text-muted);">Nguyễn Đình Vũ • Lớp 9/1</div>
+        </div>
+      </div>
+
+      <!-- Author Badge (Desktop XL) -->
+      <div class="hidden xl:flex items-center gap-2.5 px-4 py-1.5 rounded-full" style="background: var(--surface-subtle); border: 1px solid var(--glass-border-strong);">
+        <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background: var(--accent-emerald);"></span>
+        <span class="text-sm font-semibold">Dự án cá nhân: <strong style="color: var(--accent-primary);">Nguyễn Đình Vũ</strong></span>
+        <span class="opacity-30">|</span>
+        <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded-md" style="background: rgba(180,83,9,0.12); color: var(--accent-amber);">LỚP 9/1</span>
+      </div>
+
+      <!-- Action Utilities -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="cmdTriggerBtn" class="v-btn !px-3 !py-2 text-xs sm:text-sm" type="button" title="Tìm nhanh (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="hidden sm:inline">Tìm nhanh</span>
+          <kbd class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded hidden md:inline" style="background: var(--surface-subtle);">⌘K</kbd>
+        </button>
+        <button id="trayTriggerBtn" class="v-btn !px-3 !py-2 text-xs sm:text-sm" type="button" title="Khay Ẩm Thực & Dự toán">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="hidden sm:inline">Khay</span>
+          <span id="trayCountBadge" class="font-mono-tech text-[11px] px-2 py-0.5 rounded-full text-white font-bold" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">2</span>
+        </button>
+        <button id="presenterToggleBtn" class="v-btn !px-3 !py-2 text-xs sm:text-sm" type="button" title="Chế độ Thuyết trình">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span class="hidden lg:inline">Thuyết trình</span>
+        </button>
+        <button id="soundToggleBtn" class="v-btn !px-2.5 !py-2 text-xs" type="button" title="Âm thanh tương tác">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path id="soundWaves" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="themeToggleBtn" class="v-btn !px-3 !py-2 text-xs sm:text-sm" type="button" title="Chế độ Sáng / Tối">
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         TAB 1: GOLDEN-HOUR EDITORIAL LANDING PAGE
+         ====================================================================== -->
+    <section id="tab-landing" class="tab-view active space-y-8">
+      <!-- Hero Split Showcase -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Hero Panel -->
+        <div class="lg:col-span-7 vision-glass luminous-ring rounded-[30px] p-6 sm:p-9 md:p-11 flex flex-col justify-between gap-7">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+              <span class="font-mono-tech text-xs uppercase tracking-wider px-3 py-1 rounded-full font-bold inline-flex items-center gap-2" style="background: rgba(200,90,50,0.12); color: var(--accent-primary); border: 1px solid rgba(200,90,50,0.28);">
+                <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-primary);"></span>
+                TRIỂN LÃM TIN HỌC 9 • BÀI 7
+              </span>
+              <span class="font-mono-tech text-xs uppercase tracking-wider px-3 py-1 rounded-full font-bold" style="background: rgba(15,118,110,0.12); color: var(--accent-emerald); border: 1px solid rgba(15,118,110,0.26);">
+                NGUYỄN ĐÌNH VŨ • 9/1
+              </span>
+            </div>
+
+            <h1 class="font-editorial text-4xl sm:text-5xl xl:text-[4.25rem] leading-[1.06] mb-5">
+              Bản Đồ <span class="italic luminous-text">Hương Vị Việt</span><br>
+              Trong Ánh Sáng Số.
+            </h1>
+
+            <p class="text-sm sm:text-base md:text-lg font-medium leading-[1.7] max-w-2xl" style="color: var(--text-secondary);">
+              Không gian triển lãm ẩm thực đương đại hòa quyện ảnh chụp thực tế cùng kính mờ ánh sáng ấm áp — tích hợp trọn vẹn <strong class="font-extrabold" style="color:var(--text-primary);">Sơ đồ tư duy 2.0</strong>, <strong class="font-extrabold" style="color:var(--text-primary);">Tạp chí lật trang 3D</strong>, <strong class="font-extrabold" style="color:var(--text-primary);">Bảng tính &amp; So sánh món</strong>, <strong class="font-extrabold" style="color:var(--text-primary);">4 Trò chơi tương tác</strong> và <strong class="font-extrabold" style="color:var(--text-primary);">Góc hợp tác lớp 9/1</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button class="v-btn v-btn-primary !px-6 !py-3 text-sm sm:text-base" onclick="switchTab('gallery')" type="button">
+                <span>Khám phá Triển lãm</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+              <button class="v-btn !px-5 !py-3 text-sm sm:text-base" onclick="openZineDirectly()" type="button">Đọc Tạp chí 3D</button>
+              <button class="v-btn !px-5 !py-3 text-sm sm:text-base" onclick="switchTab('games');setGameMode('bracket')" type="button">Đấu trường 1v1</button>
+            </div>
+
+            <!-- Telemetry Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t" style="border-color: var(--glass-border-strong);">
+              <div>
+                <div class="font-mono-tech text-2xl sm:text-3xl font-bold" id="heroStatCount">13</div>
+                <div class="text-xs sm:text-sm font-semibold mt-0.5" style="color: var(--text-muted);">Món ăn ảnh thật</div>
+              </div>
+              <div>
+                <div class="font-mono-tech text-2xl sm:text-3xl font-bold" style="color: var(--accent-primary);">4</div>
+                <div class="text-xs sm:text-sm font-semibold mt-0.5" style="color: var(--text-muted);">Trò chơi Arcade</div>
+              </div>
+              <div>
+                <div class="font-mono-tech text-2xl sm:text-3xl font-bold" style="color: var(--accent-amber);" id="heroStatAvg">9.2</div>
+                <div class="text-xs sm:text-sm font-semibold mt-0.5" style="color: var(--text-muted);">Điểm vị giác TB</div>
+              </div>
+              <div>
+                <div class="font-mono-tech text-2xl sm:text-3xl font-bold" style="color: var(--accent-emerald);" id="heroStatNotes">4</div>
+                <div class="text-xs sm:text-sm font-semibold mt-0.5" style="color: var(--text-muted);">Góp ý lớp 9/1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Spotlight with Ambient Photo Bloom -->
+        <div class="lg:col-span-5 photo-bloom-wrap flex flex-col gap-3.5">
+          <div id="heroAmbientBloom" class="photo-bloom-bg"></div>
+          <div id="heroSpotlightCard" class="vision-glass luminous-ring rounded-[30px] p-4 flex-1 flex flex-col justify-between min-h-[400px] relative z-10"></div>
+          <div id="heroThumbStrip" class="vision-glass rounded-2xl p-2 flex items-center gap-2 overflow-x-auto relative z-10"></div>
+        </div>
+      </div>
+
+      <!-- Infinite Real Food Photo Marquee -->
+      <div class="vision-glass rounded-[24px] py-4 px-3">
+        <div class="flex items-center justify-between px-3 mb-3">
+          <span class="font-mono-tech text-[11px] uppercase tracking-wider font-bold" style="color: var(--text-secondary);">● DÒNG CHẢY ẢNH THỰC TẾ — CHẠM VÀO MÓN ĐỂ MỞ HỒ SƠ HƯƠNG VỊ</span>
+          <span class="font-mono-tech text-[11px] font-bold hidden sm:inline" style="color: var(--accent-primary);">VIETNAM CULINARY GALLERY</span>
+        </div>
+        <div class="marquee-wrap">
+          <div class="marquee-track" id="landingMarquee"></div>
+        </div>
+      </div>
+
+      <!-- Feature 1: Smart Mood & Weather Flavor Matcher -->
+      <div class="vision-glass luminous-ring rounded-[28px] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-primary);">SMART FLAVOR MATCHER</span>
+            <h2 class="font-editorial text-2xl sm:text-4xl mt-1">Hôm Nay Thời Tiết &amp; Tâm Trạng Thế Nào?</h2>
+            <p class="text-sm font-medium mt-1" style="color: var(--text-secondary);">Chọn bối cảnh để hệ thống phân tích hương vị, giá cả và đề xuất Top 3 món hợp gu nhất.</p>
+          </div>
+          <button class="v-btn text-xs sm:text-sm" onclick="openRandomDish()" type="button">Gợi ý ngẫu nhiên ✨</button>
+        </div>
+        <div class="flex flex-wrap gap-2" id="moodPillsRow"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="moodResultsGrid"></div>
+      </div>
+
+      <!-- Feature 2: 3-Region Vietnam Culinary Explorer -->
+      <div class="vision-glass rounded-[28px] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-amber);">REGIONAL HERITAGE ATLAS</span>
+            <h2 class="font-editorial text-2xl sm:text-4xl mt-1">Hành Trình Vị Giác Bắc — Trung — Nam</h2>
+          </div>
+          <div class="vision-glass-strong p-1 rounded-full inline-flex gap-1" id="regionTabsRow">
+            <button class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all region-tab-btn" data-region="Miền Trung" type="button">Miền Trung</button>
+            <button class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all region-tab-btn" data-region="Miền Bắc" type="button">Miền Bắc</button>
+            <button class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all region-tab-btn" data-region="Miền Nam" type="button">Miền Nam</button>
+          </div>
+        </div>
+        <div id="regionShowcaseBox"></div>
+      </div>
+
+      <!-- 4 Pillars of Lesson 7 (Bento Grid) -->
+      <div class="space-y-4">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-primary);">CẤU TRÚC DỰ ÁN BÀI 7</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl mt-1">Bốn Trụ Cột Trình Bày &amp; Hợp Tác</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="vision-glass rounded-[24px] p-5 cursor-pointer group hover:-translate-y-1" onclick="switchTab('mindmap')">
+            <div class="font-mono-tech text-xs font-bold mb-2" style="color: var(--accent-primary);">01 / MIND MAP</div>
+            <h3 class="text-lg font-extrabold mb-1.5">Sơ Đồ Tư Duy 2.0</h3>
+            <p class="text-sm font-medium leading-relaxed mb-4" style="color: var(--text-secondary);">Nhánh tương tác gắn ảnh thật, phóng to thu nhỏ, xuất tệp SVG và dẫn thẳng tới sản phẩm đính kèm.</p>
+            <span class="text-sm font-bold" style="color: var(--accent-primary);">Mở sơ đồ &rarr;</span>
+          </article>
+          <article class="vision-glass rounded-[24px] p-5 cursor-pointer group hover:-translate-y-1" onclick="openZineDirectly()">
+            <div class="font-mono-tech text-xs font-bold mb-2" style="color: var(--accent-amber);">02 / EDITORIAL ZINE</div>
+            <h3 class="text-lg font-extrabold mb-1.5">Triển Lãm, So Sánh &amp; 3D</h3>
+            <p class="text-sm font-medium leading-relaxed mb-4" style="color: var(--text-secondary);">Thư viện ảnh độ nét cao, So sánh đối đầu 2 món (VS) và Tạp chí lật trang 3D xuất PDF.</p>
+            <span class="text-sm font-bold" style="color: var(--accent-amber);">Lật tạp chí 3D &rarr;</span>
+          </article>
+          <article class="vision-glass rounded-[24px] p-5 cursor-pointer group hover:-translate-y-1" onclick="switchTab('sheet')">
+            <div class="font-mono-tech text-xs font-bold mb-2" style="color: var(--accent-emerald);">03 / DATA STUDIO</div>
+            <h3 class="text-lg font-extrabold mb-1.5">Bảng Tính &amp; 3 Biểu Đồ</h3>
+            <p class="text-sm font-medium leading-relaxed mb-4" style="color: var(--text-secondary);">Chấm điểm trực tiếp trên bảng, tính chỉ số Ngon/Rẻ, biểu đồ tự động và xuất Excel (.CSV).</p>
+            <span class="text-sm font-bold" style="color: var(--accent-emerald);">Xem số liệu &rarr;</span>
+          </article>
+          <article class="vision-glass rounded-[24px] p-5 cursor-pointer group hover:-translate-y-1" onclick="switchTab('games')">
+            <div class="font-mono-tech text-xs font-bold mb-2" style="color: var(--accent-violet);">04 / SPATIAL ARCADE</div>
+            <h3 class="text-lg font-extrabold mb-1.5">4 Trò Chơi Tương Tác</h3>
+            <p class="text-sm font-medium leading-relaxed mb-4" style="color: var(--text-secondary);">Đoán ảnh làm mờ, Lật thẻ 3D, Vòng quay may mắn và Đấu trường 1v1 của lớp 9/1.</p>
+            <span class="text-sm font-bold" style="color: var(--accent-violet);">Vào phòng game &rarr;</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Feature 3: Live Collaboration Guestbook -->
+      <div class="vision-glass rounded-[28px] p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-3.5">
+            <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-emerald);">COLLABORATION WALL • BÀI 7</span>
+            <h2 class="font-editorial text-2xl sm:text-4xl leading-tight">Góc Trao Đổi &amp; Góp Ý Lớp 9/1</h2>
+            <p class="text-sm font-medium" style="color: var(--text-secondary);">Mời thầy cô và các bạn để lại cảm nhận hoặc bình chọn món yêu thích ngay tại triển lãm.</p>
+            <form id="guestbookForm" class="space-y-2.5 pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="gbAuthor" required placeholder="Tên bạn (VD: Minh Anh 9/1)" class="rounded-xl px-3.5 py-2.5 text-sm font-semibold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+                <select id="gbDish" class="rounded-xl px-3.5 py-2.5 text-sm font-semibold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);"></select>
+              </div>
+              <textarea id="gbMsg" rows="2" required placeholder="Viết cảm nhận hoặc gợi ý cho sản phẩm..." class="w-full rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);"></textarea>
+              <button type="submit" class="v-btn v-btn-primary text-sm w-full">Đăng góp ý lên Tường Triển Lãm</button>
+            </form>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="guestbookList"></div>
+        </div>
+      </div>
+
+      <footer class="vision-glass rounded-[22px] px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
+        <div><strong style="color: var(--text-primary);">FLAVOR ATLAS</strong> • Thực hiện bởi <strong style="color: var(--accent-primary);">Nguyễn Đình Vũ — Lớp 9/1</strong></div>
+        <div class="font-mono-tech text-xs font-bold" style="color: var(--text-muted);">Golden-Hour Luminous Edition • Tin Học 9</div>
+      </footer>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: SƠ ĐỒ TƯ DUY ĐA PHƯƠNG TIỆN 2.0 (BÀI 7 CORE)
+         ====================================================================== -->
+    <section id="tab-mindmap" class="tab-view space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-primary);">MULTIMEDIA MIND MAP • BÀI 7</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl mt-1">Sơ Đồ Tư Duy Đính Kèm Đa Phương Tiện</h2>
+          <p class="text-sm sm:text-base font-medium mt-1" style="color: var(--text-secondary);">Chạm vào bất kỳ nhánh nào để xem ảnh thực tế, ghi chú văn bản và mở nhanh Tạp chí, Bảng tính hoặc Trò chơi.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="v-btn !px-3.5 text-xs" onclick="zoomMindMap(-0.1)" type="button">Thu nhỏ −</button>
+          <span id="mmZoomVal" class="font-mono-tech text-xs font-bold px-2">100%</span>
+          <button class="v-btn !px-3.5 text-xs" onclick="zoomMindMap(0.1)" type="button">Phóng to +</button>
+          <button class="v-btn v-btn-primary text-xs sm:text-sm" onclick="exportMindMapSVG()" type="button">Xuất Sơ Đồ (.SVG)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- Interactive Mind Map Canvas -->
+        <div class="xl:col-span-8 vision-glass luminous-ring rounded-[28px] p-4 sm:p-6 overflow-x-auto">
+          <div id="mmStage" class="relative min-w-[680px] py-6 transition-transform origin-top-left">
+            <svg id="mmSvgCables" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+            <div class="relative z-10 grid grid-cols-3 gap-6 items-center">
+              <!-- Left Branches -->
+              <div class="space-y-4" id="mmLeftCol"></div>
+              <!-- Center Hub -->
+              <div class="flex flex-col items-center justify-center">
+                <div id="mmCenterNode" onclick="selectMindBranch('center')" class="cursor-pointer rounded-[26px] p-5 text-center text-white shadow-2xl w-full max-w-[220px] transition-transform hover:scale-105" style="background: linear-gradient(135deg, #E07A5F 0%, #B84922 100%); border: 2px solid rgba(255,255,255,0.4);">
+                  <div class="font-mono-tech text-[10px] uppercase tracking-widest opacity-90">TRUNG TÂM DỰ ÁN</div>
+                  <div class="font-editorial text-2xl mt-1 leading-tight">FLAVOR ATLAS</div>
+                  <div class="text-xs font-semibold opacity-90 mt-1.5">Nguyễn Đình Vũ • 9/1</div>
+                </div>
+              </div>
+              <!-- Right Branches -->
+              <div class="space-y-4" id="mmRightCol"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspector Drawer for Selected Branch -->
+        <div id="mmInspector" class="xl:col-span-4 vision-glass-strong rounded-[28px] p-6 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: TRIỂN LÃM ẢNH, SO SÁNH (VS) & TẠP CHÍ LẬT TRANG 3D
+         ====================================================================== -->
+    <section id="tab-gallery" class="tab-view space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-amber);">EXHIBITION &amp; 3D EDITORIAL ZINE</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl mt-1">Triển Lãm Ảnh, So Sánh &amp; Tạp Chí 3D</h2>
+        </div>
+        <div class="vision-glass-strong p-1 rounded-full inline-flex flex-wrap gap-1">
+          <button class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all gal-mode-btn" data-galmode="grid" onclick="setGalleryMode('grid')" type="button">Thư viện Ảnh</button>
+          <button class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all gal-mode-btn" data-galmode="compare" onclick="setGalleryMode('compare')" type="button">So Sánh (VS)</button>
+          <button class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all gal-mode-btn" data-galmode="zine" onclick="setGalleryMode('zine')" type="button">Tạp Chí 3D</button>
+        </div>
+      </div>
+
+      <!-- Mode A: Photo Exhibition Grid -->
+      <div id="galGridWrap" class="space-y-5">
+        <div class="vision-glass rounded-[22px] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="galCatPills"></div>
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input id="galSearchInput" type="text" placeholder="Tìm tên món, vùng miền..." class="rounded-full px-4 py-2 text-sm font-semibold outline-none w-full sm:w-56" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+            <select id="galSortSelect" class="rounded-full px-3.5 py-2 text-sm font-bold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+              <option value="score">Điểm cao nhất</option>
+              <option value="priceAsc">Giá thấp đến cao</option>
+              <option value="priceDesc">Giá cao đến thấp</option>
+              <option value="liked">Yêu thích ♥</option>
+            </select>
+            <button class="v-btn v-btn-primary text-xs sm:text-sm" onclick="openAddModal()" type="button">+ Thêm món</button>
+          </div>
+        </div>
+        <div id="galPhotoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </div>
+
+      <!-- Mode B: Head-to-Head Comparator (VS) -->
+      <div id="galCompareWrap" class="hidden">
+        <div class="vision-glass luminous-ring rounded-[28px] p-5 sm:p-7 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+            <div class="md:col-span-5">
+              <label class="block font-mono-tech text-xs font-bold mb-1.5" style="color: var(--accent-primary);">MÓN THỨ NHẤT</label>
+              <select id="cmpSelectA" class="w-full rounded-2xl px-4 py-3 text-sm font-extrabold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);"></select>
+            </div>
+            <div class="md:col-span-1 flex justify-center">
+              <span class="w-11 h-11 rounded-full flex items-center justify-center font-mono-tech font-extrabold text-sm text-white shadow-lg" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">VS</span>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block font-mono-tech text-xs font-bold mb-1.5" style="color: var(--accent-emerald);">MÓN THỨ HAI</label>
+              <select id="cmpSelectB" class="w-full rounded-2xl px-4 py-3 text-sm font-extrabold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);"></select>
+            </div>
+          </div>
+          <div id="cmpStageContent"></div>
+        </div>
+      </div>
+
+      <!-- Mode C: 3D Flipbook Magazine -->
+      <div id="galZineWrap" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 vision-glass rounded-[22px] px-5 py-3 no-print">
+          <div class="flex items-center gap-2">
+            <button class="v-btn !py-2 !px-4 text-xs sm:text-sm" onclick="turnZine(-1)" type="button">&larr; Trang trước</button>
+            <span id="zinePageBadge" class="font-mono-tech text-xs sm:text-sm font-bold px-3">Trang 1 / 7</span>
+            <button class="v-btn v-btn-primary !py-2 !px-4 text-xs sm:text-sm" onclick="turnZine(1)" type="button">Lật trang sau &rarr;</button>
+          </div>
+          <button class="v-btn !py-2 !px-4 text-xs sm:text-sm" onclick="window.print()" type="button">In / Lưu PDF Tạp chí</button>
+        </div>
+
+        <div class="zine-stage max-w-5xl mx-auto">
+          <div id="zineBook" class="zine-book rounded-[28px] overflow-hidden min-h-[460px] grid grid-cols-1 md:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: BẢNG TÍNH SỐ LIỆU & 3 BIỂU ĐỒ LIVE (DATA STUDIO)
+         ====================================================================== -->
+    <section id="tab-sheet" class="tab-view space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-emerald);">LIVE SPREADSHEET &amp; ANALYTICS</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl mt-1">Bảng Tính Đánh Giá &amp; 3 Biểu Đồ</h2>
+          <p class="text-sm sm:text-base font-medium mt-1" style="color: var(--text-secondary);">Chỉnh sửa trực tiếp Giá hoặc Điểm ngay trên bảng — công thức Điểm TB, Chỉ số Ngon/Rẻ và 3 biểu đồ tự động cập nhật tức thì.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="v-btn text-xs sm:text-sm" onclick="resetDishesData()" type="button">Khôi phục mặc định</button>
+          <button class="v-btn text-xs sm:text-sm" onclick="copyAnalyticsReport()" type="button">Sao chép Báo cáo</button>
+          <button class="v-btn text-xs sm:text-sm" onclick="openAddModal()" type="button">+ Thêm dòng</button>
+          <button class="v-btn v-btn-primary text-xs sm:text-sm" onclick="exportCSV()" type="button">Xuất Excel (.CSV)</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="sheetKpiGrid"></div>
+
+      <!-- 3 Live Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="vision-glass rounded-[24px] p-5">
+          <div class="font-mono-tech text-xs font-bold mb-3" style="color: var(--accent-primary);">BIỂU ĐỒ 1 • TOP 6 ĐIỂM VỊ GIÁC</div>
+          <div id="chartBarWrap" class="space-y-2.5"></div>
+        </div>
+        <div class="vision-glass rounded-[24px] p-5 flex flex-col justify-between">
+          <div class="font-mono-tech text-xs font-bold mb-2" style="color: var(--accent-amber);">BIỂU ĐỒ 2 • CƠ CẤU DANH MỤC (DONUT)</div>
+          <div id="chartDonutWrap" class="flex items-center justify-center gap-4 flex-1 py-2"></div>
+        </div>
+        <div class="vision-glass rounded-[24px] p-5">
+          <div class="font-mono-tech text-xs font-bold mb-2" style="color: var(--accent-emerald);">BIỂU ĐỒ 3 • TƯƠNG QUAN GIÁ &amp; ĐIỂM</div>
+          <div id="chartScatterWrap" class="w-full"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Editable Spreadsheet Table -->
+      <div class="vision-glass rounded-[26px] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="font-mono-tech text-xs uppercase tracking-wider border-b" style="background: var(--surface-subtle); border-color: var(--glass-border-strong); color: var(--text-secondary);">
+                <th class="py-3.5 px-4">Món ăn &amp; Danh mục</th>
+                <th class="py-3.5 px-3">Giá (VNĐ)</th>
+                <th class="py-3.5 px-3">Hương vị</th>
+                <th class="py-3.5 px-3">Trình bày</th>
+                <th class="py-3.5 px-3">Giá trị</th>
+                <th class="py-3.5 px-3">Điểm TB</th>
+                <th class="py-3.5 px-3">Ngon/Rẻ</th>
+                <th class="py-3.5 px-3 text-right">Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="sheetTableBody" class="divide-y text-sm font-semibold" style="border-color: var(--glass-border);"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5: PHÒNG TRÒ CHƠI ARCADE (4 MINI-GAMES TƯƠNG TÁC)
+         ====================================================================== -->
+    <section id="tab-games" class="tab-view space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-widest font-bold" style="color: var(--accent-violet);">INTERACTIVE ARCADE • FILE TRÒ CHƠI BÀI 7</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl mt-1">Phòng Trò Chơi Ẩm Thực Lớp 9/1</h2>
+        </div>
+        <div class="vision-glass-strong p-1 rounded-full inline-flex flex-wrap gap-1">
+          <button class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all game-tab-btn" data-gamemode="quiz" onclick="setGameMode('quiz')" type="button">Đoán Ảnh Mờ</button>
+          <button class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all game-tab-btn" data-gamemode="memory" onclick="setGameMode('memory')" type="button">Lật Thẻ 3D</button>
+          <button class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all game-tab-btn" data-gamemode="wheel" onclick="setGameMode('wheel')" type="button">Vòng Quay</button>
+          <button class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all game-tab-btn" data-gamemode="bracket" onclick="setGameMode('bracket')" type="button">Đấu Trường 1v1</button>
+        </div>
+      </div>
+
+      <!-- Game 1: Blur-to-Clear Visual Quiz -->
+      <div id="gamePanel-quiz" class="vision-glass luminous-ring rounded-[28px] p-5 sm:p-8 max-w-3xl mx-auto"></div>
+
+      <!-- Game 2: 3D Real-Photo Memory Match -->
+      <div id="gamePanel-memory" class="hidden vision-glass luminous-ring rounded-[28px] p-5 sm:p-8 max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-editorial text-3xl">Lật Thẻ 3D Tìm Cặp Món Ngon</h3>
+            <p class="text-sm font-medium" style="color: var(--text-secondary);">Ghi nhớ vị trí các bức ảnh món ăn thật và ghép đủ cặp nhanh nhất!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono-tech text-xs font-bold px-3 py-1.5 rounded-full" style="background: var(--surface-subtle);">Lượt: <strong id="memMoves">0</strong></span>
+            <span class="font-mono-tech text-xs font-bold px-3 py-1.5 rounded-full" style="background: var(--surface-subtle);">Cặp: <strong id="memMatches">0/6</strong></span>
+            <button class="v-btn !py-1.5 !px-3.5 text-xs" onclick="initMemory(6)" type="button">6 cặp</button>
+            <button class="v-btn !py-1.5 !px-3.5 text-xs" onclick="initMemory(8)" type="button">8 cặp</button>
+          </div>
+        </div>
+        <div id="memGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- Game 3: Spin Wheel "Hôm Nay Ăn Gì?" -->
+      <div id="gamePanel-wheel" class="hidden vision-glass luminous-ring rounded-[28px] p-5 sm:p-8 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div class="lg:col-span-7 flex flex-col items-center gap-4">
+            <div class="relative flex items-center justify-center">
+              <div class="absolute -top-3 z-10 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[26px]" style="border-top-color: var(--accent-primary);"></div>
+              <canvas id="wheelCanvas" width="340" height="340" class="max-w-full h-auto rounded-full shadow-2xl"></canvas>
+            </div>
+            <button id="spinWheelBtn" class="v-btn v-btn-primary !px-8 !py-3 text-base" onclick="spinWheel()" type="button">Quay Chốt Món Ngay! 🎡</button>
+          </div>
+          <div id="wheelWinnerCard" class="lg:col-span-5 vision-glass-strong rounded-[24px] p-6 min-h-[300px] flex flex-col justify-center text-center space-y-2.5">
+            <span class="font-mono-tech text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);">HÔM NAY ĂN GÌ?</span>
+            <h3 class="font-editorial text-3xl sm:text-4xl">Bấm Quay Để Chốt Món!</h3>
+            <p class="text-sm font-medium" style="color: var(--text-secondary);">Vòng quay đồng bộ trực tiếp với danh sách món ăn trong Bảng tính.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 4: 1v1 Knockout Bracket -->
+      <div id="gamePanel-bracket" class="hidden vision-glass luminous-ring rounded-[28px] p-5 sm:p-8 max-w-5xl mx-auto"></div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: DISH FLAVOR PROFILE DETAIL
+       ======================================================================== -->
+  <div id="dishModal" class="fixed inset-0 z-[190] hidden items-center justify-center p-4" style="background: rgba(20,18,16,0.58); backdrop-filter: blur(12px);">
+    <div id="dishModalBody" class="vision-glass-strong luminous-ring rounded-[28px] max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6"></div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: ADD NEW DISH
+       ======================================================================== -->
+  <div id="addDishModal" class="fixed inset-0 z-[190] hidden items-center justify-center p-4" style="background: rgba(20,18,16,0.58); backdrop-filter: blur(12px);">
+    <div class="vision-glass-strong luminous-ring rounded-[28px] max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-3xl">Thêm Món Mới Vào Triển Lãm</h3>
+        <button type="button" onclick="closeAddModal()" class="v-btn !px-3 !py-1 text-lg">&times;</button>
+      </div>
+      <form id="addDishForm" class="space-y-3">
+        <input id="newDishName" required placeholder="Tên món ăn (VD: Bún Đậu Mắm Tôm)" class="w-full rounded-xl px-4 py-2.5 text-sm font-bold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+        <div class="grid grid-cols-2 gap-3">
+          <select id="newDishCat" class="rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+            <option value="Món chính">Món chính</option>
+            <option value="Ăn vặt">Ăn vặt</option>
+            <option value="Đồ uống & Chè">Đồ uống &amp; Chè</option>
+          </select>
+          <input id="newDishPrice" type="number" min="5000" step="1000" value="35000" required placeholder="Giá (VNĐ)" class="rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+        </div>
+        <input id="newDishRegion" placeholder="Vùng miền (VD: Hà Nội / Miền Trung / Sài Gòn)" class="w-full rounded-xl px-4 py-2.5 text-sm font-semibold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+        <input id="newDishPhoto" placeholder="Link ảnh thực tế (bỏ trống sẽ tự tạo ảnh minh họa)" class="w-full rounded-xl px-4 py-2.5 text-sm font-semibold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+        <textarea id="newDishNote" rows="2" required placeholder="Mô tả hương vị đặc trưng..." class="w-full rounded-xl px-4 py-2.5 text-sm font-medium outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);"></textarea>
+        <button type="submit" class="v-btn v-btn-primary w-full !py-3 text-sm">Lưu &amp; Đồng Bộ Toàn Dự Án</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       COMMAND PALETTE (CTRL+K / ⌘K)
+       ======================================================================== -->
+  <div id="cmdPaletteModal" class="fixed inset-0 z-[195] hidden items-start justify-center pt-[10vh] p-4" style="background: rgba(20,18,16,0.54); backdrop-filter: blur(12px);">
+    <div class="vision-glass-strong luminous-ring rounded-[26px] max-w-xl w-full overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b" style="border-color: var(--glass-border-strong);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color: var(--accent-primary);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdInput" type="text" placeholder="Tìm món ăn, chuyển tab, mở tạp chí 3D, so sánh..." class="w-full bg-transparent text-sm sm:text-base font-bold outline-none" style="color: var(--text-primary);">
+        <button type="button" onclick="closeCmdPalette()" class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg" style="background: var(--surface-subtle); color: var(--text-muted);">ESC</button>
+      </div>
+      <div id="cmdResultsList" class="max-h-[56vh] overflow-y-auto p-2.5 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER MEAL TRAY & BUDGET PLANNER DRAWER
+       ======================================================================== -->
+  <div id="mealTrayBackdrop" class="fixed inset-0 z-[165] hidden" style="background: rgba(20,18,16,0.44); backdrop-filter: blur(6px);"></div>
+  <aside id="mealTrayDrawer" class="tray-drawer fixed top-3 right-3 bottom-3 z-[175] w-[calc(100vw-24px)] max-w-[400px] vision-glass-strong luminous-ring rounded-[26px] p-5 flex flex-col justify-between gap-4">
+    <div class="flex items-center justify-between border-b pb-3.5" style="border-color: var(--glass-border-strong);">
+      <div>
+        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest" style="color: var(--accent-primary);">COMBO PLANNER</span>
+        <h3 class="font-editorial text-2xl sm:text-3xl leading-none mt-1">Khay Ẩm Thực Của Bạn</h3>
+      </div>
+      <button type="button" onclick="closeMealTray()" class="v-btn !px-3 !py-1 text-lg">&times;</button>
+    </div>
+
+    <div class="p-3.5 rounded-2xl border space-y-2" style="background: var(--surface-subtle); border-color: var(--glass-border);">
+      <div class="flex items-center justify-between text-xs font-bold">
+        <span style="color: var(--text-secondary);">Ngân sách học sinh:</span>
+        <span class="font-mono-tech text-sm" style="color: var(--accent-primary);" id="budgetValLabel">100.000 đ</span>
+      </div>
+      <input type="range" id="budgetSlider" min="30000" max="250000" step="10000" value="100000" class="w-full accent-[#C85A32] cursor-pointer">
+      <div class="h-2.5 rounded-full overflow-hidden" style="background: rgba(28,25,23,0.12);">
+        <div id="budgetProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+      <div class="flex justify-between text-xs font-bold" id="budgetStatusText"></div>
+    </div>
+
+    <div id="mealTrayItems" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+
+    <div class="pt-3.5 border-t space-y-2.5" style="border-color: var(--glass-border-strong);">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold" style="color: var(--text-secondary);">Tổng tạm tính:</span>
+        <span class="font-mono-tech text-2xl font-extrabold" style="color: var(--accent-primary);" id="trayTotalCost">0 đ</span>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="clearMealTray()" class="v-btn !py-2.5 !px-4 text-xs">Xóa khay</button>
+        <button type="button" onclick="copyTraySummary()" class="v-btn v-btn-primary !py-2.5 text-sm flex-1">Sao chép Thực đơn</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       FLOATING LIVE PRESENTER MODE BAR (THUYẾT TRÌNH LỚP 9/1)
+       ======================================================================== -->
+  <div id="presenterBar" class="presenter-bar fixed bottom-20 lg:bottom-5 left-1/2 z-[150] w-[calc(100vw-24px)] max-w-3xl vision-glass-strong luminous-ring rounded-[22px] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print">
+    <div class="flex items-center gap-3 min-w-0 flex-1">
+      <span id="presenterTimer" class="font-mono-tech text-xs font-extrabold px-2.5 py-1 rounded-full text-white shrink-0" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">00:00</span>
+      <div class="min-w-0">
+        <div id="presenterStepTitle" class="font-mono-tech text-[10px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">BƯỚC 1/5</div>
+        <div id="presenterCueText" class="text-xs sm:text-sm font-bold truncate">Chào cô &amp; lớp 9/1!</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="stepPresenter(-1)" class="v-btn !px-3 !py-1.5 text-xs">&larr;</button>
+      <button type="button" onclick="stepPresenter(1)" class="v-btn v-btn-primary !px-3.5 !py-1.5 text-xs">Tiếp &rarr;</button>
+      <button type="button" onclick="launchConfetti();playSuccessChord();showToast('Chúc mừng phần thuyết trình của Nguyễn Đình Vũ 9/1!')" class="v-btn !px-2.5 !py-1.5 text-xs">🎉</button>
+      <button type="button" onclick="togglePresenterMode()" class="v-btn !px-2.5 !py-1.5 text-xs">&times;</button>
+    </div>
+  </div>
+
+  <!-- Toast Message Box (Never uses alert) -->
+  <div id="toastBox" class="fixed bottom-24 lg:bottom-6 left-1/2 z-[230] px-5 py-3 rounded-full text-sm font-bold text-white shadow-2xl" style="background: linear-gradient(135deg, #1E1916, #3E271E); border: 1px solid rgba(255,255,255,0.2);"></div>
+
+  <!-- ========================================================================
+       COMPLETE SELF-CONTAINED JAVASCRIPT APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. VERIFIED REAL VIETNAMESE FOOD PHOTOGRAPHY DATASET
+       ======================================================================== */
+    const FALLBACK_PHOTO = (name) =>
+      `https://placehold.co/800x600/C85A32/FAF6F0?text=${encodeURIComponent(name || "Ẩm Thực Việt")}`;
+
+    const INITIAL_DISHES = [
+      {
+        id: "miquang",
+        name: "Mì Quảng Tôm Thịt",
+        category: "Món chính",
+        region: "Quảng Nam • Đà Nẵng",
+        price: 35000,
+        taste: 9.7,
+        presentation: 9.5,
+        value: 9.4,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Mi_Quang_1A_Danang.jpg?width=900",
+        tags: ["Đặc sản Trung", "Đậm đà"],
+        note: "Sợi mì vàng óng ăn cùng tôm rim thịt, nước nhân sánh thơm mùi nén phi, bánh tráng nướng giòn rụm và rau sống Trà Quế.",
+        flavors: { rich: 95, spicy: 55, crispy: 82, fresh: 88 },
+        zineSpread: 2
+      },
+      {
+        id: "phobo",
+        name: "Phở Bò Hà Nội",
+        category: "Món chính",
+        region: "Hà Nội • Miền Bắc",
+        price: 45000,
+        taste: 9.6,
+        presentation: 9.2,
+        value: 8.9,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Pho-Beef-Noodles-2008.jpg?width=900",
+        tags: ["Quốc hồn", "Nước dùng thanh"],
+        note: "Nước xương bò ninh chậm thoang thoảng hương quế hồi, thảo quả nướng cùng lát thịt tái mềm ngọt.",
+        flavors: { rich: 92, spicy: 35, crispy: 25, fresh: 84 },
+        zineSpread: 2
+      },
+      {
+        id: "bunbohue",
+        name: "Bún Bò Huế",
+        category: "Món chính",
+        region: "Cố đô Huế • Miền Trung",
+        price: 40000,
+        taste: 9.5,
+        presentation: 9.3,
+        value: 9.2,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bun_Bo_Hue_1.jpg?width=900",
+        tags: ["Cay nồng", "Sả mắm ruốc"],
+        note: "Nước dùng dậy hương sả cây và mắm ruốc Huế tinh tế, sợi bún to mềm kèm nạm bò, chả cua và rau bắp chuối.",
+        flavors: { rich: 96, spicy: 88, crispy: 30, fresh: 76 },
+        zineSpread: 3
+      },
+      {
+        id: "comtam",
+        name: "Cơm Tấm Sườn Bì Chả",
+        category: "Món chính",
+        region: "Sài Gòn • Miền Nam",
+        price: 42000,
+        taste: 9.4,
+        presentation: 9.1,
+        value: 9.3,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Com-Tam-2008.jpg?width=900",
+        tags: ["Nướng than", "Ăn no"],
+        note: "Sườn cốt lết ướp mật ong nướng thơm lừng, ăn kèm bì thính, chả trứng hấp, mỡ hành và nước mắm kẹo chua ngọt.",
+        flavors: { rich: 94, spicy: 40, crispy: 65, fresh: 62 },
+        zineSpread: 3
+      },
+      {
+        id: "bunchaca",
+        name: "Bún Chả Cá Đà Nẵng",
+        category: "Món chính",
+        region: "Đà Nẵng • Miền Trung",
+        price: 32000,
+        taste: 9.2,
+        presentation: 8.9,
+        value: 9.5,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bun_cha_ca.jpg?width=900",
+        tags: ["Ngọt thanh", "Biển miền Trung"],
+        note: "Nước lèo ninh từ bí đỏ, măng, thơm và xương cá ngọt thanh không tanh, thêm chút mắm ruốc sống dậy vị.",
+        flavors: { rich: 86, spicy: 50, crispy: 42, fresh: 90 },
+        zineSpread: 4
+      },
+      {
+        id: "banhxeo",
+        name: "Bánh Xèo Giòn Rụm",
+        category: "Món chính",
+        region: "Miền Trung & Nam",
+        price: 35000,
+        taste: 9.3,
+        presentation: 9.4,
+        value: 9.1,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh_x%C3%A8o_2.jpg?width=900",
+        tags: ["Siêu giòn", "Cuốn rau"],
+        note: "Vỏ bánh vàng nghệ nổ xèo giòn tan ôm trọn tôm thịt giá đỗ, cuốn bánh tráng rau sống chấm nước lèo đậu phộng.",
+        flavors: { rich: 88, spicy: 45, crispy: 98, fresh: 86 },
+        zineSpread: 4
+      },
+      {
+        id: "banhcuon",
+        name: "Bánh Cuốn Nóng Hà Nội",
+        category: "Món chính",
+        region: "Hà Nội • Miền Bắc",
+        price: 30000,
+        taste: 9.0,
+        presentation: 9.0,
+        value: 9.3,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Banh_cuon_nhan_thit.jpg?width=900",
+        tags: ["Mỏng mướt", "Bữa sáng"],
+        note: "Lớp bánh tráng hơi nước mỏng tang cuộn thịt băm mộc nhĩ, rắc hành phi giòn vàng ăn cùng chả lụa và nước mắm ấm.",
+        flavors: { rich: 82, spicy: 25, crispy: 52, fresh: 84 },
+        zineSpread: 4
+      },
+      {
+        id: "banhmi",
+        name: "Bánh Mì Thịt Nguội",
+        category: "Ăn vặt",
+        region: "Sài Gòn • Hội An",
+        price: 22000,
+        taste: 9.5,
+        presentation: 9.2,
+        value: 9.8,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_ngu%E1%BB%99i.jpg?width=900",
+        tags: ["Huyền thoại", "Giá học sinh"],
+        note: "Ổ bánh mì vỏ giòn rụm kẹp pate béo thơm, thịt nguội, chả lụa, đồ chua giòn và rau ngò chấm sốt bơ trứng.",
+        flavors: { rich: 90, spicy: 55, crispy: 96, fresh: 78 },
+        zineSpread: 5
+      },
+      {
+        id: "banhtrangtron",
+        name: "Bánh Tráng Trộn Sài Gòn",
+        category: "Ăn vặt",
+        region: "Sài Gòn • Đường phố",
+        price: 20000,
+        taste: 9.1,
+        presentation: 8.7,
+        value: 9.7,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_%22banh_trang_tron%22.JPG?width=900",
+        tags: ["Tuổi học trò", "Chua cay"],
+        note: "Bánh tráng dẻo trộn muối tôm Tây Ninh, xoài bào sợi, trứng cút, bò khô, rau răm và nước tắc chua ngọt bắt miệng.",
+        flavors: { rich: 84, spicy: 80, crispy: 68, fresh: 74 },
+        zineSpread: 5
+      },
+      {
+        id: "goicuon",
+        name: "Gỏi Cuốn Tôm Thịt",
+        category: "Ăn vặt",
+        region: "Miền Nam • Toàn quốc",
+        price: 25000,
+        taste: 9.0,
+        presentation: 9.5,
+        value: 9.2,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Goi_cuon_Phuongnhu.JPG?width=900",
+        tags: ["Thanh mát", "Healthy"],
+        note: "Bánh tráng trong veo cuốn tôm luộc đỏ au, thịt ba chỉ, bún tươi và hẹ xanh, chấm tương đen đậu phộng béo bùi.",
+        flavors: { rich: 74, spicy: 25, crispy: 30, fresh: 98 },
+        zineSpread: 5
+      },
+      {
+        id: "banhbeo",
+        name: "Bánh Bèo Chén Đà Nẵng",
+        category: "Ăn vặt",
+        region: "Huế • Đà Nẵng",
+        price: 20000,
+        taste: 8.9,
+        presentation: 9.3,
+        value: 9.5,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Banh_beo_Da_Nang.JPG?width=900",
+        tags: ["Tinh tế", "Món Huế"],
+        note: "Từng chén bánh bột gạo trắng mịn phủ nhân tôm cháy cam rực, da heo chiên giòn và chan nước mắm ngọt ớt xanh.",
+        flavors: { rich: 83, spicy: 45, crispy: 76, fresh: 72 },
+        zineSpread: 6
+      },
+      {
+        id: "chebap",
+        name: "Chè Bắp Cẩm Nam",
+        category: "Đồ uống & Chè",
+        region: "Hội An • Miền Trung",
+        price: 15000,
+        taste: 9.1,
+        presentation: 8.9,
+        value: 9.8,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A8_B%E1%BA%AFp.jpg?width=900",
+        tags: ["Ngọt dịu", "Béo cốt dừa"],
+        note: "Bắp nếp non bào mịn nấu sánh dẻo, thơm lừng hương lá dứa và rưới lớp nước cốt dừa béo ngậy mặn nhẹ.",
+        flavors: { rich: 86, spicy: 5, crispy: 15, fresh: 92 },
+        zineSpread: 6
+      },
+      {
+        id: "caphesuada",
+        name: "Cà Phê Sữa Đá Sài Gòn",
+        category: "Đồ uống & Chè",
+        region: "Sài Gòn • Miền Nam",
+        price: 20000,
+        taste: 9.4,
+        presentation: 9.3,
+        value: 9.6,
+        photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Ca_Phe_Sua_Da.jpg?width=900",
+        tags: ["Đậm vị", "Tỉnh táo"],
+        note: "Cà phê phin rang đậm hòa quyện sữa đặc béo ngọt đánh tan cùng đá viên mát lạnh — biểu tượng đồ uống Việt Nam.",
+        flavors: { rich: 95, spicy: 5, crispy: 10, fresh: 96 },
+        zineSpread: 6
+      }
+    ];
+
+    /* ========================================================================
+       2. GLOBAL STATE & HELPERS
+       ======================================================================== */
+    let dishes = JSON.parse(JSON.stringify(INITIAL_DISHES));
+    let soundEnabled = true;
+    let audioCtx = null;
+    let heroSpotIdx = 0;
+    let heroTimer = null;
+    let likedDishes = new Set(["miquang", "phobo", "banhmi"]);
+    let mealTray = ["miquang", "chebap"];
+    let budgetLimit = 100000;
+    let activeMoodKey = "rainy";
+    let activeRegionTab = "Miền Trung";
+    let activeGalCat = "Tất cả";
+    let currentZineIdx = 0;
+    let mmZoom = 1;
+    let selectedBranchId = "center";
+
+    let guestbookNotes = [
+      { author: "Minh Thư • 9/1", dishName: "Mì Quảng Tôm Thịt", msg: "Giao diện sáng ấm cực đẹp, mở trên điện thoại lẫn máy tính đều siêu mượt!", time: "Vừa xong", likes: 7 },
+      { author: "Gia Huy • 9/1", dishName: "Bánh Tráng Trộn Sài Gòn", msg: "Tạp chí lật trang 3D với Đấu trường 1v1 quá sáng tạo luôn Vũ ơi!", time: "4 phút trước", likes: 9 },
+      { author: "Khánh Linh • 9/1", dishName: "Chè Bắp Cẩm Nam", msg: "Bảng tính chấm điểm có sẵn 3 biểu đồ và xuất được Excel, đúng trọng tâm Bài 7.", time: "11 phút trước", likes: 6 },
+      { author: "Tuấn Kiệt • 9/1", dishName: "Phở Bò Hà Nội", msg: "Ảnh món ăn thật sắc nét, xứng đáng 10 điểm Triển lãm Tin học 9!", time: "18 phút trước", likes: 8 }
+    ];
+
+    const calcAvg = (d) => Number(((Number(d.taste) + Number(d.presentation) + Number(d.value)) / 3).toFixed(2));
+    const calcRatio = (d) => Number((calcAvg(d) / (Math.max(10000, Number(d.price)) / 10000)).toFixed(2));
+    const formatVND = (n) => Number(n || 0).toLocaleString("vi-VN") + " đ";
+
+    /* Web Audio API Synthesized Sound Effects (Offline, Zero External Audio) */
+    function playTone(freq = 520, duration = 0.08, type = "sine", vol = 0.05) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessChord() {
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "triangle", 0.05), i * 70));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 2700);
+    }
+
+    function copyTextSafe(text, msg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        playSuccessChord();
+        showToast(msg || "Đã sao chép vào bộ nhớ tạm!");
+      } catch (e) {
+        showToast("Trình duyệt không hỗ trợ sao chép tự động.");
+      }
+    }
+
+    /* Confetti Celebration Canvas */
+    function launchConfetti() {
+      const c = document.getElementById("confettiCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const colors = ["#C85A32", "#F59E0B", "#0F766E", "#EC4899", "#8B5CF6", "#FBBF24"];
+      const parts = Array.from({ length: 90 }, () => ({
+        x: c.width / 2 + (Math.random() - 0.5) * 200,
+        y: c.height * 0.45,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -5 - Math.random() * 11,
+        size: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 14,
+        life: 95 + Math.random() * 30
+      }));
+      function step() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        let alive = false;
+        parts.forEach(p => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vrot; p.life--;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.globalAlpha = Math.min(1, p.life / 30);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ========================================================================
+       3. NAVIGATION, THEME & AUDIO CONTROLS
+       ======================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById("tab-" + tabId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".rail-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      playTone(580, 0.06, "sine", 0.04);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (tabId === "mindmap") setTimeout(drawMindMapCables, 70);
+      if (tabId === "sheet") renderAllCharts();
+      if (tabId === "games") setTimeout(drawWheel, 60);
+    }
+
+    function openZineDirectly() {
+      switchTab("gallery");
+      setGalleryMode("zine");
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "light" ? "obsidian" : "light";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeLabel").textContent = next === "light" ? "Dark" : "Light";
+      playTone(next === "light" ? 720 : 480, 0.08, "sine", 0.04);
+      setTimeout(() => { drawMindMapCables(); renderAllCharts(); }, 90);
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundWaves").style.opacity = soundEnabled ? "1" : "0.2";
+      showToast(soundEnabled ? "Đã bật âm thanh tương tác" : "Đã tắt âm thanh");
+      if (soundEnabled) playTone(660, 0.07, "sine", 0.05);
+    });
+
+    /* ========================================================================
+       4. TAB 1: LANDING PAGE, MOOD MATCHER, 3-REGION ATLAS & GUESTBOOK
+       ======================================================================== */
+    function renderLanding() {
+      document.getElementById("heroStatCount").textContent = dishes.length;
+      document.getElementById("heroStatAvg").textContent = (dishes.reduce((s, d) => s + calcAvg(d), 0) / dishes.length).toFixed(1);
+      document.getElementById("heroStatNotes").textContent = guestbookNotes.length;
+      renderHeroSpotlight();
+      renderLandingMarquee();
+      renderMoodMatcher();
+      renderRegionExplorer();
+      renderGuestbook();
+    }
+
+    function selectHeroSpot(idx) {
+      heroSpotIdx = idx;
+      playTone(620, 0.05, "sine", 0.03);
+      renderHeroSpotlight();
+    }
+
+    function renderHeroSpotlight() {
+      const pool = dishes.slice(0, 5);
+      const d = pool[heroSpotIdx % pool.length];
+      if (!d) return;
+      const bloom = document.getElementById("heroAmbientBloom");
+      if (bloom) bloom.style.backgroundImage = `url('${d.photo}')`;
+      const inTray = mealTray.includes(d.id);
+
+      document.getElementById("heroSpotlightCard").innerHTML = `
+        <div class="relative rounded-[22px] overflow-hidden h-[270px] sm:h-[310px] mb-3.5 group cursor-pointer" onclick="openDishModal('${d.id}')">
+          <img src="${d.photo}" alt="${d.name}" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span class="font-mono-tech text-[11px] px-3 py-1 rounded-full text-white font-bold backdrop-blur-md" style="background: rgba(20,18,16,0.62); border: 1px solid rgba(255,255,255,0.25);">${d.region}</span>
+            <span class="font-mono-tech text-xs px-3 py-1 rounded-full text-white font-bold" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">★ ${calcAvg(d)}/10</span>
+          </div>
+          <div class="absolute bottom-3.5 left-4 right-4 text-white">
+            <div class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-amber-200 mb-1">FEATURED SPECIALTY</div>
+            <div class="flex items-end justify-between gap-2">
+              <h2 class="font-editorial text-2xl sm:text-3xl leading-none">${d.name}</h2>
+              <span class="font-mono-tech text-sm sm:text-base font-bold text-amber-300 shrink-0">${formatVND(d.price)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-1 flex items-center justify-between gap-2.5">
+          <p class="text-xs sm:text-sm font-medium line-clamp-2 flex-1" style="color: var(--text-secondary);">${d.note}</p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button class="v-btn !py-1.5 !px-3 text-xs" onclick="toggleTrayItem('${d.id}')" type="button">${inTray ? '✓ Khay' : '+ Khay'}</button>
+            <button class="v-btn v-btn-primary !py-1.5 !px-3.5 text-xs" onclick="openDishModal('${d.id}')" type="button">Hồ sơ</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("heroThumbStrip").innerHTML = pool.map((item, idx) => `
+        <button type="button" onclick="selectHeroSpot(${idx})" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl shrink-0 transition-all border ${idx === heroSpotIdx ? 'font-bold' : 'border-transparent opacity-75 hover:opacity-100 font-semibold'}" style="${idx === heroSpotIdx ? 'border-color: var(--accent-primary); background: rgba(200,90,50,0.12); color: var(--text-primary);' : 'color: var(--text-secondary);'}">
+          <img src="${item.photo}" alt="${item.name}" onerror="this.src='${FALLBACK_PHOTO(item.name)}'" class="w-7 h-7 rounded-lg object-cover">
+          <span class="text-xs whitespace-nowrap">${item.name.split(" ").slice(0, 2).join(" ")}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderLandingMarquee() {
+      const doubled = [...dishes, ...dishes];
+      document.getElementById("landingMarquee").innerHTML = doubled.map(d => `
+        <div onclick="openDishModal('${d.id}')" class="flex items-center gap-3 px-3 py-2 rounded-2xl border cursor-pointer shrink-0 transition-transform hover:-translate-y-0.5" style="background: var(--glass-surface-elevated); border-color: var(--glass-border-strong);">
+          <img src="${d.photo}" alt="${d.name}" loading="lazy" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-12 h-12 rounded-xl object-cover">
+          <div>
+            <div class="text-sm font-extrabold whitespace-nowrap">${d.name}</div>
+            <div class="font-mono-tech text-xs font-bold" style="color: var(--accent-primary);">${formatVND(d.price)} • ★ ${calcAvg(d)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const MOOD_PRESETS = [
+      { key: "rainy", label: "🌧️ Trời mưa se lạnh", desc: "Ưu tiên món nước nóng hổi, cay ấm, đậm vị", scoreFn: d => (d.flavors.rich * 0.5) + (d.flavors.spicy * 0.45) + (d.category === "Món chính" ? 24 : 0) },
+      { key: "sunny", label: "☀️ Nắng nóng giải nhiệt", desc: "Ưu tiên thanh mát, cuốn rau, đồ uống & chè", scoreFn: d => (d.flavors.fresh * 0.78) + (d.category === "Đồ uống & Chè" ? 28 : 0) },
+      { key: "budget", label: "💸 Cuối tuần tiết kiệm", desc: "Giá học sinh siêu mềm nhưng điểm vị giác cực cao", scoreFn: d => calcRatio(d) * 20 + calcAvg(d) * 5 },
+      { key: "crispy", label: "🔥 Hội bạn ăn vặt giòn rụm", desc: "Giòn tan, bắt miệng, ăn chung cùng lớp siêu vui", scoreFn: d => (d.flavors.crispy * 0.75) + (d.category === "Ăn vặt" ? 26 : 0) },
+      { key: "feast", label: "👑 Ăn no nạp năng lượng", desc: "Món chính đậm đà, điểm trung bình đỉnh cao", scoreFn: d => calcAvg(d) * 10 + (d.category === "Món chính" ? 28 : 0) }
+    ];
+
+    function setMoodFilter(key) {
+      activeMoodKey = key;
+      playTone(600, 0.05, "sine", 0.04);
+      renderMoodMatcher();
+    }
+
+    function openRandomDish() {
+      const d = dishes[Math.floor(Math.random() * dishes.length)];
+      if (d) openDishModal(d.id);
+    }
+
+    function renderMoodMatcher() {
+      document.getElementById("moodPillsRow").innerHTML = MOOD_PRESETS.map(m => {
+        const active = m.key === activeMoodKey;
+        return `<button type="button" onclick="setMoodFilter('${m.key}')" class="v-btn !py-2 !px-3.5 text-xs sm:text-sm" style="${active ? 'background: var(--active-pill-bg); color: var(--active-pill-text); border-color: transparent;' : ''}">${m.label}</button>`;
+      }).join("");
+
+      const preset = MOOD_PRESETS.find(m => m.key === activeMoodKey) || MOOD_PRESETS[0];
+      const ranked = [...dishes].map(d => ({ dish: d, score: preset.scoreFn(d) })).sort((a, b) => b.score - a.score).slice(0, 3);
+      const topScore = Math.max(1, ranked[0]?.score || 100);
+
+      document.getElementById("moodResultsGrid").innerHTML = ranked.map((r, i) => {
+        const d = r.dish;
+        const pct = Math.min(99, Math.max(85, Math.round((r.score / topScore) * 98) - i * 2));
+        const inTray = mealTray.includes(d.id);
+        return `
+          <div onclick="openDishModal('${d.id}')" class="vision-glass rounded-[22px] p-3.5 cursor-pointer group hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <div class="relative h-40 rounded-[16px] overflow-hidden mb-3">
+                <img src="${d.photo}" alt="${d.name}" loading="lazy" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                <span class="absolute top-2.5 left-2.5 font-mono-tech text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white" style="background: linear-gradient(135deg, #0F766E, #14B8A6);">Hợp gu ${pct}%</span>
+                <span class="absolute bottom-2.5 right-3 font-mono-tech text-sm font-bold text-amber-300">${formatVND(d.price)}</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl leading-tight mb-1">${d.name}</h3>
+              <p class="text-xs font-medium line-clamp-2 mb-3" style="color: var(--text-secondary);">${preset.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--glass-border);">
+              <span class="font-mono-tech text-xs font-bold" style="color: var(--accent-primary);">★ ${calcAvg(d)}/10</span>
+              <button type="button" onclick="event.stopPropagation();toggleTrayItem('${d.id}')" class="text-xs font-extrabold px-3 py-1 rounded-full" style="${inTray ? 'background: rgba(15,118,110,0.16); color: var(--accent-emerald);' : 'background: var(--surface-subtle); color: var(--text-primary);'}">${inTray ? '✓ Trong khay' : '+ Khay'}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const REGION_INFO = {
+      "Miền Trung": {
+        tagline: "Đậm đà, cay thơm & tinh tế từng lớp rau sống",
+        story: "Ẩm thực miền Trung chinh phục bằng màu sắc rực rỡ, vị đậm sâu từ nén phi, mắm ruốc và sự hòa quyện hoàn hảo giữa giòn – dẻo – thanh.",
+        match: d => /Quảng|Đà Nẵng|Huế|Trung|Hội An/i.test(d.region || "")
+      },
+      "Miền Bắc": {
+        tagline: "Thanh tao, chuẩn mực & tròn vị nước dùng truyền thống",
+        story: "Đặc trưng miền Bắc là vị ngọt tự nhiên từ xương ninh chậm, hương thảo mộc quế hồi dịu nhẹ và sự cân bằng trang nhã.",
+        match: d => /Hà Nội|Bắc|Toàn quốc/i.test(d.region || "")
+      },
+      "Miền Nam": {
+        tagline: "Phóng khoáng, béo thơm cốt dừa & sôi động nhịp phố",
+        story: "Miền Nam nổi tiếng với ẩm thực đường phố sáng tạo, cơm tấm nướng than thơm lừng và những món ăn vặt tuổi học trò.",
+        match: d => /Sài Gòn|Nam|Đường phố/i.test(d.region || "")
+      }
+    };
+
+    document.getElementById("regionTabsRow").addEventListener("click", e => {
+      const btn = e.target.closest(".region-tab-btn");
+      if (!btn) return;
+      activeRegionTab = btn.dataset.region;
+      playTone(560, 0.05, "sine", 0.04);
+      renderRegionExplorer();
+    });
+
+    function renderRegionExplorer() {
+      document.querySelectorAll(".region-tab-btn").forEach(b => {
+        const active = b.dataset.region === activeRegionTab;
+        b.style.background = active ? "var(--active-pill-bg)" : "transparent";
+        b.style.color = active ? "var(--active-pill-text)" : "var(--text-secondary)";
+      });
+      const info = REGION_INFO[activeRegionTab] || REGION_INFO["Miền Trung"];
+      const list = dishes.filter(info.match).slice(0, 4);
+
+      document.getElementById("regionShowcaseBox").innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-4 space-y-2.5">
+            <span class="font-mono-tech text-xs font-bold px-3 py-1 rounded-full inline-block" style="background: rgba(180,83,9,0.12); color: var(--accent-amber);">${activeRegionTab.toUpperCase()} • ${list.length} ĐẶC SẢN</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl leading-snug">${info.tagline}</h3>
+            <p class="text-sm font-medium leading-relaxed" style="color: var(--text-secondary);">${info.story}</p>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${list.map(d => `
+              <div onclick="openDishModal('${d.id}')" class="rounded-2xl overflow-hidden border cursor-pointer group hover:-translate-y-1 transition-all" style="border-color: var(--glass-border-strong); background: var(--glass-surface-elevated);">
+                <div class="h-28 overflow-hidden relative">
+                  <img src="${d.photo}" alt="${d.name}" loading="lazy" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                  <span class="absolute top-2 right-2 font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background: rgba(20,18,16,0.72);">★ ${calcAvg(d)}</span>
+                </div>
+                <div class="p-2.5">
+                  <div class="text-xs font-extrabold truncate">${d.name}</div>
+                  <div class="font-mono-tech text-[11px] font-bold mt-0.5" style="color: var(--accent-primary);">${formatVND(d.price)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGuestbook() {
+      const sel = document.getElementById("gbDish");
+      const prev = sel.value;
+      sel.innerHTML = dishes.map(d => `<option value="${d.name}">${d.name}</option>`).join("");
+      if (prev && dishes.some(d => d.name === prev)) sel.value = prev;
+
+      document.getElementById("guestbookList").innerHTML = guestbookNotes.slice(0, 6).map((n, idx) => `
+        <div class="p-4 rounded-2xl border flex flex-col justify-between gap-2" style="background: var(--glass-surface-elevated); border-color: var(--glass-border-strong);">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold text-sm">${n.author}</span>
+              <span class="font-mono-tech text-[10px] font-bold" style="color: var(--text-muted);">${n.time}</span>
+            </div>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2" style="background: rgba(200,90,50,0.12); color: var(--accent-primary);">${n.dishName}</span>
+            <p class="text-xs sm:text-sm font-medium leading-relaxed" style="color: var(--text-secondary);">“${n.msg}”</p>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="likeGuestNote(${idx})" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--surface-subtle); color: var(--accent-rose);">♥ ${n.likes}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function likeGuestNote(idx) {
+      if (!guestbookNotes[idx]) return;
+      guestbookNotes[idx].likes++;
+      playTone(720, 0.05, "sine", 0.04);
+      renderGuestbook();
+    }
+
+    document.getElementById("guestbookForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const author = document.getElementById("gbAuthor").value.trim();
+      const dishName = document.getElementById("gbDish").value;
+      const msg = document.getElementById("gbMsg").value.trim();
+      if (!author || !msg) return;
+      guestbookNotes.unshift({ author, dishName, msg, time: "Vừa đăng", likes: 1 });
+      e.target.reset();
+      playSuccessChord();
+      renderLanding();
+      showToast("Đã đăng góp ý lên Tường Hợp Tác Lớp 9/1!");
+    });
+
+    /* ========================================================================
+       5. TAB 2: SƠ ĐỒ TƯ DUY ĐA PHƯƠNG TIỆN 2.0
+       ======================================================================== */
+    function getMindBranches() {
+      const mainDishes = dishes.filter(d => d.category === "Món chính");
+      const snackDishes = dishes.filter(d => d.category === "Ăn vặt");
+      const drinkDishes = dishes.filter(d => d.category === "Đồ uống & Chè");
+      return [
+        { id: "main", side: "left", title: "Món Chính Đậm Đà", sub: `${mainDishes.length} món ảnh thật`, color: "#C85A32", photo: mainDishes[0]?.photo, desc: "Tập hợp các món nước và cơm đặc sản 3 miền: Mì Quảng, Phở Bò, Bún Bò Huế, Cơm Tấm, Bánh Xèo.", actionLabel: "Lọc Món Chính trong Triển lãm", action: () => { switchTab("gallery"); setGalleryMode("grid"); activeGalCat = "Món chính"; renderGallery(); } },
+        { id: "snack", side: "left", title: "Ăn Vặt Đường Phố", sub: `${snackDishes.length} món tuổi học trò`, color: "#C26D0B", photo: snackDishes[0]?.photo, desc: "Những món ngon giá học sinh siêu cuốn: Bánh Mì, Bánh Tráng Trộn, Gỏi Cuốn, Bánh Bèo Chén.", actionLabel: "Xem Bộ Sưu Tập Ăn Vặt", action: () => { switchTab("gallery"); setGalleryMode("grid"); activeGalCat = "Ăn vặt"; renderGallery(); } },
+        { id: "drink", side: "right", title: "Đồ Uống & Chè Mát", sub: `${drinkDishes.length} món giải nhiệt`, color: "#0F766E", photo: drinkDishes[0]?.photo, desc: "Chè Bắp Cẩm Nam béo cốt dừa và Cà Phê Sữa Đá Sài Gòn đậm vị giải nhiệt mọi buổi trưa.", actionLabel: "Xem Nhóm Đồ Uống & Chè", action: () => { switchTab("gallery"); setGalleryMode("grid"); activeGalCat = "Đồ uống & Chè"; renderGallery(); } },
+        { id: "files", side: "right", title: "Tệp Đính Kèm Bài 7", sub: "Tạp chí 3D • Excel • Game", color: "#6D28D9", photo: dishes[1]?.photo, desc: "Đáp ứng trọn vẹn Bài 7 Tin học 9: đính kèm Tạp chí lật trang 3D, Bảng tính có công thức & 4 Trò chơi tương tác.", actionLabel: "Mở Bảng Tính & Biểu Đồ", action: () => switchTab("sheet") }
+      ];
+    }
+
+    function renderMindMap() {
+      const branches = getMindBranches();
+      const renderNode = (b) => `
+        <div id="mmNode-${b.id}" onclick="selectMindBranch('${b.id}')" class="cursor-pointer rounded-[20px] p-3.5 border-2 transition-all hover:-translate-y-1 flex items-center gap-3" style="background: var(--glass-surface-elevated); border-color: ${selectedBranchId === b.id ? b.color : 'var(--glass-border-strong)'};">
+          <img src="${b.photo}" alt="${b.title}" onerror="this.src='${FALLBACK_PHOTO(b.title)}'" class="w-12 h-12 rounded-xl object-cover shrink-0">
+          <div class="min-w-0">
+            <div class="font-mono-tech text-[10px] font-bold uppercase" style="color:${b.color};">${b.sub}</div>
+            <div class="font-extrabold text-sm leading-tight truncate">${b.title}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById("mmLeftCol").innerHTML = branches.filter(b => b.side === "left").map(renderNode).join("");
+      document.getElementById("mmRightCol").innerHTML = branches.filter(b => b.side === "right").map(renderNode).join("");
+      renderMindInspector();
+      setTimeout(drawMindMapCables, 60);
+    }
+
+    function selectMindBranch(id) {
+      selectedBranchId = id;
+      playTone(620, 0.05, "sine", 0.04);
+      renderMindMap();
+    }
+
+    function renderMindInspector() {
+      const box = document.getElementById("mmInspector");
+      const branches = getMindBranches();
+      const found = branches.find(b => b.id === selectedBranchId);
+      if (!found) {
+        box.innerHTML = `
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);">HỒ SƠ NHÁNH TRUNG TÂM</span>
+          <h3 class="font-editorial text-3xl leading-tight">Triển Lãm Tin Học 9 — FLAVOR ATLAS</h3>
+          <p class="text-sm font-medium leading-relaxed" style="color: var(--text-secondary);">Thực hiện bởi <strong>Nguyễn Đình Vũ (Lớp 9/1)</strong>. Dự án kết nối sơ đồ tư duy trực quan với hình ảnh thực tế, văn bản mô tả, bảng tính phân tích và trò chơi tương tác.</p>
+          <div class="grid grid-cols-2 gap-2.5 pt-2">
+            <button type="button" onclick="openZineDirectly()" class="v-btn text-xs">Mở Tạp chí 3D</button>
+            <button type="button" onclick="switchTab('games')" class="v-btn v-btn-primary text-xs">Chơi Mini-Game</button>
+          </div>
+        `;
+        return;
+      }
+      window._mmBranchAction = found.action;
+      box.innerHTML = `
+        <div class="rounded-2xl overflow-hidden h-44 relative">
+          <img src="${found.photo}" alt="${found.title}" onerror="this.src='${FALLBACK_PHOTO(found.title)}'" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 font-mono-tech text-xs font-bold px-3 py-1 rounded-full text-white" style="background:${found.color};">${found.sub}</span>
+        </div>
+        <h3 class="font-editorial text-3xl leading-tight">${found.title}</h3>
+        <p class="text-sm font-medium leading-relaxed" style="color: var(--text-secondary);">${found.desc}</p>
+        <button type="button" onclick="window._mmBranchAction()" class="v-btn v-btn-primary w-full text-sm">${found.actionLabel} &rarr;</button>
+      `;
+    }
+
+    function drawMindMapCables() {
+      const stage = document.getElementById("mmStage");
+      const svg = document.getElementById("mmSvgCables");
+      const center = document.getElementById("mmCenterNode");
+      if (!stage || !svg || !center) return;
+      const sr = stage.getBoundingClientRect();
+      if (sr.width === 0) return;
+      const cr = center.getBoundingClientRect();
+      const cx = (cr.left - sr.left + cr.width / 2) / mmZoom;
+      const cy = (cr.top - sr.top + cr.height / 2) / mmZoom;
+
+      let paths = "";
+      getMindBranches().forEach(b => {
+        const el = document.getElementById("mmNode-" + b.id);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const x2 = (b.side === "left" ? (r.right - sr.left) : (r.left - sr.left)) / mmZoom;
+        const y2 = (r.top - sr.top + r.height / 2) / mmZoom;
+        const midX = (cx + x2) / 2;
+        const active = selectedBranchId === b.id;
+        paths += `<path d="M ${cx} ${cy} C ${midX} ${cy}, ${midX} ${y2}, ${x2} ${y2}" fill="none" stroke="${active ? b.color : 'var(--cable-stroke)'}" stroke-width="${active ? 3.5 : 2.2}" stroke-linecap="round"/>`;
+      });
+      svg.innerHTML = paths;
+    }
+
+    function zoomMindMap(delta) {
+      mmZoom = Math.max(0.75, Math.min(1.25, Number((mmZoom + delta).toFixed(2))));
+      document.getElementById("mmStage").style.transform = `scale(${mmZoom})`;
+      document.getElementById("mmZoomVal").textContent = Math.round(mmZoom * 100) + "%";
+      setTimeout(drawMindMapCables, 50);
+    }
+
+    function exportMindMapSVG() {
+      const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480">
+        <rect width="900" height="480" fill="#FAF6F0"/>
+        <text x="450" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="#171412">FLAVOR ATLAS — Sơ Đồ Tư Duy Bài 7 (Nguyễn Đình Vũ • 9/1)</text>
+        <path d="M450,240 C330,240 310,145 220,145" stroke="#C85A32" stroke-width="3" fill="none"/>
+        <path d="M450,240 C330,240 310,335 220,335" stroke="#C26D0B" stroke-width="3" fill="none"/>
+        <path d="M450,240 C570,240 590,145 680,145" stroke="#0F766E" stroke-width="3" fill="none"/>
+        <path d="M450,240 C570,240 590,335 680,335" stroke="#6D28D9" stroke-width="3" fill="none"/>
+        <rect x="355" y="195" width="190" height="90" rx="22" fill="#C85A32"/>
+        <text x="450" y="238" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#fff">FLAVOR ATLAS</text>
+        <text x="450" y="260" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#FFE7D6">Triển Lãm Tin Học 9</text>
+        <rect x="40" y="110" width="180" height="70" rx="16" fill="#fff" stroke="#C85A32" stroke-width="2"/>
+        <text x="130" y="150" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#171412">Món Chính Đậm Đà</text>
+        <rect x="40" y="300" width="180" height="70" rx="16" fill="#fff" stroke="#C26D0B" stroke-width="2"/>
+        <text x="130" y="340" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#171412">Ăn Vặt Đường Phố</text>
+        <rect x="680" y="110" width="180" height="70" rx="16" fill="#fff" stroke="#0F766E" stroke-width="2"/>
+        <text x="770" y="150" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#171412">Đồ Uống &amp; Chè Mát</text>
+        <rect x="680" y="300" width="180" height="70" rx="16" fill="#fff" stroke="#6D28D9" stroke-width="2"/>
+        <text x="770" y="340" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#171412">Tệp Đính Kèm Bài 7</text>
+      </svg>`;
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "SoDoTuDuy_FlavorAtlas_NguyenDinhVu_9_1.svg";
+      a.click();
+      playSuccessChord();
+      showToast("Đã tải xuống Sơ đồ tư duy (.SVG)!");
+    }
+
+    /* ========================================================================
+       6. TAB 3: GALLERY, HEAD-TO-HEAD COMPARATOR (VS) & 3D FLIPBOOK ZINE
+       ======================================================================== */
+    function setGalleryMode(mode) {
+      document.querySelectorAll(".gal-mode-btn").forEach(b => {
+        const active = b.dataset.galmode === mode;
+        b.style.background = active ? "var(--active-pill-bg)" : "transparent";
+        b.style.color = active ? "var(--active-pill-text)" : "var(--text-secondary)";
+      });
+      document.getElementById("galGridWrap").classList.toggle("hidden", mode !== "grid");
+      document.getElementById("galCompareWrap").classList.toggle("hidden", mode !== "compare");
+      document.getElementById("galZineWrap").classList.toggle("hidden", mode !== "zine");
+      if (mode === "compare") renderComparator();
+      if (mode === "zine") renderZine();
+    }
+
+    function renderGallery() {
+      const cats = ["Tất cả", "Món chính", "Ăn vặt", "Đồ uống & Chè"];
+      document.getElementById("galCatPills").innerHTML = cats.map(c => {
+        const active = c === activeGalCat;
+        return `<button type="button" onclick="activeGalCat='${c}';renderGallery()" class="v-btn !py-1.5 !px-3.5 text-xs sm:text-sm" style="${active ? 'background: var(--active-pill-bg); color: var(--active-pill-text); border-color: transparent;' : ''}">${c}</button>`;
+      }).join("");
+
+      const q = (document.getElementById("galSearchInput")?.value || "").trim().toLowerCase();
+      const sort = document.getElementById("galSortSelect")?.value || "score";
+      let list = dishes.filter(d => {
+        const catOk = activeGalCat === "Tất cả" || d.category === activeGalCat;
+        const qOk = !q || d.name.toLowerCase().includes(q) || (d.region || "").toLowerCase().includes(q) || d.note.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      if (sort === "score") list.sort((a, b) => calcAvg(b) - calcAvg(a));
+      else if (sort === "priceAsc") list.sort((a, b) => a.price - b.price);
+      else if (sort === "priceDesc") list.sort((a, b) => b.price - a.price);
+      else if (sort === "liked") list = list.filter(d => likedDishes.has(d.id));
+
+      const grid = document.getElementById("galPhotoGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full vision-glass rounded-2xl p-10 text-center font-bold" style="color: var(--text-muted);">Không tìm thấy món ăn nào phù hợp bộ lọc.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((d, idx) => {
+        const isLiked = likedDishes.has(d.id);
+        const inTray = mealTray.includes(d.id);
+        return `
+          <article onclick="openDishModal('${d.id}')" class="vision-glass rounded-[22px] p-3 flex flex-col justify-between cursor-pointer group hover:-translate-y-1 ${idx === 0 && activeGalCat === 'Tất cả' && !q ? 'sm:col-span-2' : ''}">
+            <div>
+              <div class="relative rounded-[16px] overflow-hidden ${idx === 0 && activeGalCat === 'Tất cả' && !q ? 'h-56 sm:h-64' : 'h-48'} mb-3.5">
+                <img src="${d.photo}" alt="${d.name}" loading="lazy" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/78 via-transparent to-transparent"></div>
+                <span class="absolute top-2.5 left-2.5 font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full text-white font-bold backdrop-blur-md" style="background: rgba(20,18,16,0.68);">${d.category}</span>
+                <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                  <button type="button" onclick="event.stopPropagation();toggleLike('${d.id}')" class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: ${isLiked ? '#BE123C' : 'rgba(20,18,16,0.62)'}; color: #fff;">${isLiked ? '♥' : '♡'}</button>
+                  <span class="font-mono-tech text-xs px-2.5 py-1 rounded-full text-white font-bold" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">★ ${calcAvg(d)}</span>
+                </div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
+                  <span class="text-xs font-bold">${d.region || 'Việt Nam'}</span>
+                  <span class="font-mono-tech text-sm font-bold text-amber-300">${formatVND(d.price)}</span>
+                </div>
+              </div>
+              <div class="px-1">
+                <h3 class="font-editorial text-2xl leading-tight mb-1.5">${d.name}</h3>
+                <p class="text-xs sm:text-sm font-medium line-clamp-2 mb-3" style="color: var(--text-secondary);">${d.note}</p>
+              </div>
+            </div>
+            <div class="px-1 pt-2.5 flex items-center justify-between gap-2 border-t" style="border-color: var(--glass-border);">
+              <div class="flex flex-wrap gap-1">
+                ${(d.tags || []).slice(0, 2).map(t => `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: rgba(200,90,50,0.11); color: var(--accent-primary);">${t}</span>`).join("")}
+              </div>
+              <button type="button" onclick="event.stopPropagation();toggleTrayItem('${d.id}')" class="text-xs font-extrabold px-3 py-1 rounded-full shrink-0" style="${inTray ? 'background: rgba(15,118,110,0.16); color: var(--accent-emerald);' : 'background: var(--surface-subtle); color: var(--text-primary);'}">${inTray ? '✓ Khay' : '+ Khay'}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("galSearchInput").addEventListener("input", renderGallery);
+    document.getElementById("galSortSelect").addEventListener("change", renderGallery);
+
+    function renderComparator() {
+      const selA = document.getElementById("cmpSelectA");
+      const selB = document.getElementById("cmpSelectB");
+      const stage = document.getElementById("cmpStageContent");
+      if (!selA || !selB || dishes.length < 2) return;
+      const prevA = selA.value || dishes[0].id;
+      const prevB = selB.value || dishes[1].id;
+      const opts = dishes.map(d => `<option value="${d.id}">${d.name} (${formatVND(d.price)})</option>`).join("");
+      selA.innerHTML = opts; selB.innerHTML = opts;
+      selA.value = dishes.some(d => d.id === prevA) ? prevA : dishes[0].id;
+      selB.value = dishes.some(d => d.id === prevB) ? prevB : dishes[1].id;
+
+      const a = dishes.find(d => d.id === selA.value) || dishes[0];
+      const b = dishes.find(d => d.id === selB.value) || dishes[1];
+      const avgA = calcAvg(a), avgB = calcAvg(b);
+      const winner = avgA === avgB ? (a.price <= b.price ? a : b) : (avgA > avgB ? a : b);
+      const metrics = [
+        ["Hương vị", a.taste, b.taste, 10],
+        ["Trình bày", a.presentation, b.presentation, 10],
+        ["Giá trị", a.value, b.value, 10],
+        ["Đậm đà", a.flavors?.rich || 80, b.flavors?.rich || 80, 100],
+        ["Độ giòn", a.flavors?.crispy || 60, b.flavors?.crispy || 60, 100],
+        ["Thanh mát", a.flavors?.fresh || 80, b.flavors?.fresh || 80, 100]
+      ];
+
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          ${[[a, "#C85A32", avgA], [b, "#0F766E", avgB]].map(([item, col, avg]) => `
+            <div class="rounded-2xl overflow-hidden border" style="border-color: var(--glass-border-strong); background: var(--glass-surface-elevated);">
+              <div class="h-44 relative overflow-hidden">
+                <img src="${item.photo}" alt="${item.name}" onerror="this.src='${FALLBACK_PHOTO(item.name)}'" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <span class="absolute top-3 right-3 font-mono-tech text-xs font-bold px-3 py-1 rounded-full text-white" style="background:${col};">★ ${avg}/10</span>
+                <div class="absolute bottom-3 left-3.5 right-3.5 text-white flex items-end justify-between">
+                  <h3 class="font-editorial text-2xl leading-none">${item.name}</h3>
+                  <span class="font-mono-tech text-sm font-bold text-amber-300">${formatVND(item.price)}</span>
+                </div>
+              </div>
+              <div class="p-3.5 flex items-center justify-between text-xs font-bold">
+                <span style="color: var(--text-secondary);">Chỉ số Ngon/Rẻ: <strong style="color:${col};">${calcRatio(item)}</strong></span>
+                <button type="button" onclick="toggleTrayItem('${item.id}');renderComparator()" class="v-btn !py-1 !px-3 text-xs">${mealTray.includes(item.id) ? '✓ Khay' : '+ Khay'}</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="space-y-3 mb-5">
+          ${metrics.map(([lbl, va, vb, max]) => `
+            <div class="grid grid-cols-[44px_1fr_92px_1fr_44px] items-center gap-2 text-xs font-bold">
+              <span class="font-mono-tech text-right" style="color: var(--accent-primary);">${va}</span>
+              <div class="h-2.5 rounded-full overflow-hidden flex justify-end" style="background: var(--surface-subtle);"><div class="h-full rounded-full" style="width:${(va/max)*100}%; background:#C85A32;"></div></div>
+              <span class="text-center font-extrabold" style="color: var(--text-secondary);">${lbl}</span>
+              <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--surface-subtle);"><div class="h-full rounded-full" style="width:${(vb/max)*100}%; background:#0F766E;"></div></div>
+              <span class="font-mono-tech" style="color: var(--accent-emerald);">${vb}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="p-4 rounded-2xl text-center border" style="background: rgba(200,90,50,0.1); border-color: rgba(200,90,50,0.3);">
+          <div class="font-mono-tech text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent-primary);">KẾT LUẬN SO SÁNH</div>
+          <div class="font-editorial text-xl sm:text-2xl mt-1">🏆 <strong>${winner.name}</strong> chiếm ưu thế (${calcAvg(winner)}/10 • ${formatVND(winner.price)})</div>
+        </div>
+      `;
+    }
+    document.getElementById("cmpSelectA").addEventListener("change", renderComparator);
+    document.getElementById("cmpSelectB").addEventListener("change", renderComparator);
+
+    /* 3D Flipbook Editorial Zine */
+    function getZineSpreads() {
+      return [
+        {
+          left: `<div class="p-7 sm:p-10 flex flex-col justify-between h-full" style="background: linear-gradient(145deg, #211915, #41271D); color:#FAF6F0;">
+            <div class="font-mono-tech text-xs tracking-widest uppercase text-amber-300">ISSUE NO. 01 • TIN HỌC 9</div>
+            <div class="my-8">
+              <h2 class="font-editorial text-4xl sm:text-5xl leading-tight mb-4">FLAVOR<br><span class="italic text-amber-300">ATLAS</span></h2>
+              <p class="text-sm opacity-85 leading-relaxed">Ấn phẩm Tạp chí Số thay thế sổ lưu niệm truyền thống — lưu giữ 13 hương vị đặc sản Việt Nam bằng ảnh thực tế &amp; dữ liệu trực quan.</p>
+            </div>
+            <div class="font-mono-tech text-xs opacity-80 border-t border-white/20 pt-4">Tác giả: Nguyễn Đình Vũ • Lớp 9/1</div>
+          </div>`,
+          right: `<div class="relative min-h-[300px] h-full"><img src="${dishes[0].photo}" alt="Bìa" onerror="this.src='${FALLBACK_PHOTO("Flavor Atlas")}'" class="w-full h-full object-cover"><div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl backdrop-blur-md text-white" style="background: rgba(20,18,16,0.65);"><div class="font-mono-tech text-[10px] text-amber-300">COVER DISH</div><div class="font-editorial text-2xl">${dishes[0].name}</div></div></div>`
+        },
+        ...[0, 2, 4, 7, 10].map((startIdx, pageNum) => {
+          const dA = dishes[startIdx] || dishes[0];
+          const dB = dishes[startIdx + 1] || dishes[1];
+          const mkPage = (d, n) => `
+            <div class="p-6 sm:p-8 flex flex-col justify-between h-full border-b md:border-b-0 md:border-r" style="border-color: var(--zine-rule);">
+              <div>
+                <div class="flex items-center justify-between font-mono-tech text-[11px] font-bold mb-3" style="color: var(--accent-primary);">
+                  <span>${d.category.toUpperCase()}</span><span>0${n}</span>
+                </div>
+                <div class="rounded-2xl overflow-hidden h-48 mb-4">
+                  <img src="${d.photo}" alt="${d.name}" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-editorial text-3xl mb-2">${d.name}</h3>
+                <p class="text-sm font-medium leading-relaxed" style="color: var(--text-secondary);">${d.note}</p>
+              </div>
+              <div class="pt-4 mt-4 border-t flex items-center justify-between font-mono-tech text-xs font-bold" style="border-color: var(--zine-rule);">
+                <span>${d.region}</span>
+                <span style="color: var(--accent-primary);">${formatVND(d.price)} • ★ ${calcAvg(d)}</span>
+              </div>
+            </div>`;
+          return { left: mkPage(dA, pageNum * 2 + 2), right: mkPage(dB, pageNum * 2 + 3) };
+        }),
+        {
+          left: `<div class="p-8 flex flex-col justify-center space-y-4">
+            <span class="font-mono-tech text-xs font-bold" style="color: var(--accent-emerald);">TỔNG KẾT TRIỂN LÃM</span>
+            <h3 class="font-editorial text-4xl">Cảm Ơn Thầy Cô &amp; Lớp 9/1!</h3>
+            <p class="text-sm font-medium leading-relaxed" style="color: var(--text-secondary);">Ấn phẩm điện tử này nằm trong hệ sinh thái Bài 7 Tin học 9, liên kết trực tiếp với Sơ đồ tư duy, Bảng tính xuất CSV và 4 Trò chơi tương tác.</p>
+          </div>`,
+          right: `<div class="p-8 flex flex-col justify-center items-center text-center space-y-3" style="background: var(--surface-subtle);">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-editorial text-3xl" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">V</div>
+            <div class="font-editorial text-3xl">Nguyễn Đình Vũ</div>
+            <div class="font-mono-tech text-xs font-bold px-3 py-1 rounded-full" style="background: rgba(200,90,50,0.14); color: var(--accent-primary);">HỌC SINH LỚP 9/1</div>
+            <button type="button" onclick="window.print()" class="v-btn v-btn-primary text-xs mt-2 no-print">Lưu Tạp Chí Thành PDF</button>
+          </div>`
+        }
+      ];
+    }
+
+    function renderZine() {
+      const spreads = getZineSpreads();
+      currentZineIdx = Math.max(0, Math.min(spreads.length - 1, currentZineIdx));
+      const sp = spreads[currentZineIdx];
+      document.getElementById("zinePageBadge").textContent = `Trang ${currentZineIdx + 1} / ${spreads.length}`;
+      document.getElementById("zineBook").innerHTML = sp.left + sp.right;
+    }
+
+    function turnZine(delta) {
+      const spreads = getZineSpreads();
+      const next = currentZineIdx + delta;
+      if (next < 0 || next >= spreads.length) return;
+      const book = document.getElementById("zineBook");
+      book.classList.add(delta > 0 ? "turning-next" : "turning-prev");
+      playTone(delta > 0 ? 520 : 440, 0.08, "triangle", 0.04);
+      setTimeout(() => {
+        currentZineIdx = next;
+        renderZine();
+        book.classList.remove("turning-next", "turning-prev");
+      }, 220);
+    }
+
+    /* ========================================================================
+       7. TAB 4: BẢNG TÍNH INLINE & 3 BIỂU ĐỒ LIVE
+       ======================================================================== */
+    function renderSheet() {
+      const avgAll = (dishes.reduce((s, d) => s + calcAvg(d), 0) / dishes.length).toFixed(2);
+      const avgPrice = Math.round(dishes.reduce((s, d) => s + Number(d.price), 0) / dishes.length);
+      const bestDish = [...dishes].sort((a, b) => calcAvg(b) - calcAvg(a))[0];
+      const bestVal = [...dishes].sort((a, b) => calcRatio(b) - calcRatio(a))[0];
+
+      document.getElementById("sheetKpiGrid").innerHTML = [
+        ["Tổng số món", dishes.length + " món", "var(--text-primary)"],
+        ["Điểm TB toàn bảng", avgAll + " / 10", "var(--accent-primary)"],
+        ["Giá trung bình", formatVND(avgPrice), "var(--accent-amber)"],
+        ["Vua Ngon / Rẻ", bestVal?.name.split(" ").slice(0, 3).join(" ") || "—", "var(--accent-emerald)"]
+      ].map(([lbl, val, col]) => `
+        <div class="vision-glass rounded-[22px] p-4">
+          <div class="font-mono-tech text-[11px] font-bold uppercase" style="color: var(--text-muted);">${lbl}</div>
+          <div class="font-editorial text-2xl sm:text-3xl mt-1 truncate" style="color:${col};">${val}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("sheetTableBody").innerHTML = dishes.map((d, idx) => `
+        <tr class="hover:bg-black/5 transition-colors">
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <img src="${d.photo}" alt="${d.name}" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-10 h-10 rounded-xl object-cover shrink-0">
+              <div>
+                <div class="font-extrabold text-sm">${d.name}</div>
+                <div class="text-xs font-semibold" style="color: var(--text-muted);">${d.category}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-3"><input type="number" step="1000" min="5000" value="${d.price}" onchange="updateDishField(${idx},'price',this.value)" class="w-24 rounded-lg px-2 py-1 font-mono-tech text-xs font-bold outline-none" style="background: var(--input-bg); border: 1px solid var(--glass-border-strong); color: var(--text-primary);"></td>
+          <td class="py-3 px-3"><input type="number" step="0.1" min="1" max="10" value="${d.taste}" onchange="updateDishField(${idx},'taste',this.value)" class="w-16 rounded-lg px-2 py-1 font-mono-tech text-xs font-bold outline-none" style="background: var(--input-bg); border: 1px solid var(--glass-border-strong); color: var(--text-primary);"></td>
+          <td class="py-3 px-3"><input type="number" step="0.1" min="1" max="10" value="${d.presentation}" onchange="updateDishField(${idx},'presentation',this.value)" class="w-16 rounded-lg px-2 py-1 font-mono-tech text-xs font-bold outline-none" style="background: var(--input-bg); border: 1px solid var(--glass-border-strong); color: var(--text-primary);"></td>
+          <td class="py-3 px-3"><input type="number" step="0.1" min="1" max="10" value="${d.value}" onchange="updateDishField(${idx},'value',this.value)" class="w-16 rounded-lg px-2 py-1 font-mono-tech text-xs font-bold outline-none" style="background: var(--input-bg); border: 1px solid var(--glass-border-strong); color: var(--text-primary);"></td>
+          <td class="py-3 px-3 font-mono-tech font-extrabold" style="color: var(--accent-primary);">${calcAvg(d)}</td>
+          <td class="py-3 px-3 font-mono-tech font-bold" style="color: var(--accent-emerald);">${calcRatio(d)}</td>
+          <td class="py-3 px-3 text-right"><button type="button" onclick="deleteDish(${idx})" class="px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-rose-500/15" style="color: var(--accent-rose);">Xóa</button></td>
+        </tr>
+      `).join("");
+
+      renderAllCharts();
+    }
+
+    function updateDishField(idx, field, val) {
+      let num = Number(val);
+      if (isNaN(num)) return;
+      if (field === "price") num = Math.max(5000, num);
+      else num = Math.max(1, Math.min(10, num));
+      dishes[idx][field] = num;
+      playTone(620, 0.04, "sine", 0.03);
+      syncEverything();
+    }
+
+    function deleteDish(idx) {
+      if (dishes.length <= 4) { showToast("Cần giữ ít nhất 4 món để chơi trò chơi!"); return; }
+      const removed = dishes.splice(idx, 1)[0];
+      syncEverything();
+      showToast(`Đã xóa "${removed.name}" khỏi bảng tính.`);
+    }
+
+    function resetDishesData() {
+      dishes = JSON.parse(JSON.stringify(INITIAL_DISHES));
+      syncEverything();
+      playSuccessChord();
+      showToast("Đã khôi phục toàn bộ 13 món mặc định!");
+    }
+
+    function renderAllCharts() {
+      /* Chart 1: Top 6 Score Bars */
+      const top6 = [...dishes].sort((a, b) => calcAvg(b) - calcAvg(a)).slice(0, 6);
+      document.getElementById("chartBarWrap").innerHTML = top6.map(d => {
+        const avg = calcAvg(d);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="truncate pr-2">${d.name}</span>
+              <span class="font-mono-tech" style="color: var(--accent-primary);">${avg}</span>
+            </div>
+            <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--surface-subtle);">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${(avg / 10) * 100}%; background: linear-gradient(90deg, #E07A5F, #C85A32);"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      /* Chart 2: Category Donut SVG */
+      const counts = [
+        ["Món chính", dishes.filter(d => d.category === "Món chính").length, "#C85A32"],
+        ["Ăn vặt", dishes.filter(d => d.category === "Ăn vặt").length, "#D97706"],
+        ["Đồ uống & Chè", dishes.filter(d => d.category === "Đồ uống & Chè").length, "#0F766E"]
+      ];
+      const total = Math.max(1, dishes.length);
+      let offset = 0;
+      const circ = 2 * Math.PI * 36;
+      const segs = counts.map(([, cnt, col]) => {
+        const len = (cnt / total) * circ;
+        const el = `<circle cx="50" cy="50" r="36" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${len} ${circ}" stroke-dashoffset="-${offset}" transform="rotate(-90 50 50)"/>`;
+        offset += len;
+        return el;
+      }).join("");
+      document.getElementById("chartDonutWrap").innerHTML = `
+        <svg width="115" height="115" viewBox="0 0 100 100" class="shrink-0">
+          ${segs}
+          <text x="50" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${total}</text>
+        </svg>
+        <div class="space-y-2 text-xs font-bold">
+          ${counts.map(([lbl, cnt, col]) => `<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full shrink-0" style="background:${col};"></span><span>${lbl}: ${cnt}</span></div>`).join("")}
+        </div>
+      `;
+
+      /* Chart 3: Price vs Score Scatter SVG */
+      const maxP = Math.max(...dishes.map(d => d.price), 50000);
+      const dots = dishes.map(d => {
+        const x = 24 + (d.price / maxP) * 210;
+        const y = 128 - ((calcAvg(d) - 7) / 3) * 105;
+        return `<g><circle cx="${x}" cy="${Math.max(14, Math.min(128, y))}" r="5.5" fill="#0F766E" opacity="0.88"><title>${d.name}: ${formatVND(d.price)} — ★ ${calcAvg(d)}</title></circle></g>`;
+      }).join("");
+      document.getElementById("chartScatterWrap").innerHTML = `
+        <svg viewBox="0 0 260 150" class="w-full h-36">
+          <line x1="20" y1="130" x2="248" y2="130" stroke="var(--glass-border-strong)" stroke-width="1.5"/>
+          <line x1="20" y1="12" x2="20" y2="130" stroke="var(--glass-border-strong)" stroke-width="1.5"/>
+          ${dots}
+          <text x="135" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-muted)">Giá tiền (VNĐ) &rarr;</text>
+        </svg>
+      `;
+    }
+
+    function exportCSV() {
+      const header = ["Tên món", "Danh mục", "Vùng miền", "Giá (VNĐ)", "Hương vị", "Trình bày", "Giá trị", "Điểm TB", "Chỉ số Ngon/Rẻ"];
+      const rows = dishes.map(d => [d.name, d.category, d.region, d.price, d.taste, d.presentation, d.value, calcAvg(d), calcRatio(d)]);
+      const csv = "\uFEFF" + [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "BangTinh_FlavorAtlas_NguyenDinhVu_9_1.csv";
+      a.click();
+      playSuccessChord();
+      showToast("Đã xuất tệp Excel (.CSV) chuẩn tiếng Việt!");
+    }
+
+    function copyAnalyticsReport() {
+      const sorted = [...dishes].sort((a, b) => calcAvg(b) - calcAvg(a));
+      const avgAll = (dishes.reduce((s, d) => s + calcAvg(d), 0) / dishes.length).toFixed(2);
+      const report = [
+        "📊 BÁO CÁO FLAVOR ATLAS — TRIỂN LÃM TIN HỌC 9 (BÀI 7)",
+        "Tác giả: Nguyễn Đình Vũ — Lớp 9/1",
+        `Tổng số món: ${dishes.length} | Điểm trung bình: ${avgAll}/10`,
+        "Top 5 món xuất sắc nhất:",
+        ...sorted.slice(0, 5).map((d, i) => `${i + 1}. ${d.name} (${d.category}) — ${calcAvg(d)}/10 — ${formatVND(d.price)}`)
+      ].join("\n");
+      copyTextSafe(report, "Đã sao chép Báo cáo thống kê!");
+    }
+
+    /* ========================================================================
+       8. TAB 5: 4 INTERACTIVE ARCADE GAMES
+       ======================================================================== */
+    function setGameMode(mode) {
+      document.querySelectorAll(".game-tab-btn").forEach(b => {
+        const active = b.dataset.gamemode === mode;
+        b.style.background = active ? "var(--active-pill-bg)" : "transparent";
+        b.style.color = active ? "var(--active-pill-text)" : "var(--text-secondary)";
+      });
+      ["quiz", "memory", "wheel", "bracket"].forEach(m => {
+        document.getElementById("gamePanel-" + m).classList.toggle("hidden", m !== mode);
+      });
+      if (mode === "wheel") drawWheel();
+      if (mode === "bracket") renderBracket();
+    }
+
+    /* --- GAME 1: BLUR-TO-CLEAR VISUAL QUIZ --- */
+    let quizScore = 0, quizStreak = 0, quizRound = 0, quizAnswer = null, quizLocked = false;
+    function startQuiz() {
+      quizScore = 0; quizStreak = 0; quizRound = 0;
+      nextQuizQuestion();
+    }
+    function nextQuizQuestion() {
+      quizLocked = false;
+      quizRound++;
+      const pool = [...dishes].sort(() => Math.random() - 0.5);
+      quizAnswer = pool[0];
+      const options = pool.slice(0, 4).sort(() => Math.random() - 0.5);
+      document.getElementById("gamePanel-quiz").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="font-mono-tech text-xs font-bold uppercase" style="color: var(--accent-primary);">CÂU HỎI #${quizRound}</span>
+            <h3 class="font-editorial text-3xl">Đoán Tên Món Qua Ảnh Làm Mờ</h3>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono-tech text-xs font-bold px-3 py-1.5 rounded-full" style="background: rgba(200,90,50,0.12); color: var(--accent-primary);">Điểm: ${quizScore}</span>
+            <span class="font-mono-tech text-xs font-bold px-3 py-1.5 rounded-full" style="background: rgba(15,118,110,0.12); color: var(--accent-emerald);">Chuỗi: 🔥${quizStreak}</span>
+          </div>
+        </div>
+        <div class="relative rounded-[22px] overflow-hidden h-60 sm:h-72 mb-5">
+          <img id="quizImg" src="${quizAnswer.photo}" alt="Đoán món" onerror="this.src='${FALLBACK_PHOTO("Đoán món")}'" class="w-full h-full object-cover transition-all duration-700" style="filter: blur(11px) scale(1.06);">
+          <div class="absolute bottom-3 left-3 right-3 px-4 py-2 rounded-xl backdrop-blur-md text-xs sm:text-sm font-bold text-white" style="background: rgba(20,18,16,0.68);">
+            Gợi ý: ${quizAnswer.region} • Giá khoảng ${formatVND(quizAnswer.price)}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quizOptionsGrid">
+          ${options.map(opt => `<button type="button" onclick="answerQuiz('${opt.id}', this)" class="v-btn !rounded-2xl !py-3.5 text-sm sm:text-base justify-start px-5">${opt.name}</button>`).join("")}
+        </div>
+        <div id="quizFeedback" class="mt-4 text-center hidden"></div>
+      `;
+    }
+    function answerQuiz(id, btn) {
+      if (quizLocked) return;
+      quizLocked = true;
+      const img = document.getElementById("quizImg");
+      if (img) img.style.filter = "blur(0px) scale(1)";
+      const ok = id === quizAnswer.id;
+      if (ok) {
+        quizScore += 10 + quizStreak * 2;
+        quizStreak++;
+        btn.style.background = "#0F766E"; btn.style.color = "#fff";
+        playSuccessChord();
+        if (quizStreak >= 3) launchConfetti();
+      } else {
+        quizStreak = 0;
+        btn.style.background = "#BE123C"; btn.style.color = "#fff";
+        playTone(220, 0.2, "sawtooth", 0.05);
+      }
+      const fb = document.getElementById("quizFeedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3" style="background: var(--surface-subtle); border-color: var(--glass-border-strong);">
+          <div class="text-left text-sm font-bold">${ok ? '🎉 Chính xác tuyệt đối!' : '😅 Chưa đúng rồi!'} Đáp án là <strong style="color:var(--accent-primary);">${quizAnswer.name}</strong>.</div>
+          <button type="button" onclick="nextQuizQuestion()" class="v-btn v-btn-primary text-xs">Câu tiếp theo &rarr;</button>
+        </div>`;
+    }
+
+    /* --- GAME 2: 3D MEMORY MATCH --- */
+    let memCards = [], memFlipped = [], memMoves = 0, memMatched = 0, memPairs = 6, memLock = false;
+    function initMemory(pairs = 6) {
+      memPairs = Math.min(pairs, dishes.length);
+      const chosen = [...dishes].sort(() => Math.random() - 0.5).slice(0, memPairs);
+      memCards = [...chosen, ...chosen].sort(() => Math.random() - 0.5).map((d, i) => ({ uid: i, id: d.id, name: d.name, photo: d.photo }));
+      memFlipped = []; memMoves = 0; memMatched = 0; memLock = false;
+      document.getElementById("memMoves").textContent = "0";
+      document.getElementById("memMatches").textContent = `0/${memPairs}`;
+      document.getElementById("memGrid").innerHTML = memCards.map(c => `
+        <div id="mc-${c.uid}" onclick="flipMemCard(${c.uid})" class="mem-card h-28 sm:h-36">
+          <div class="mem-inner">
+            <div class="mem-face flex items-center justify-center font-editorial text-3xl text-white shadow-md" style="background: linear-gradient(135deg, #E07A5F, #B84922); border: 2px solid rgba(255,255,255,0.35);">?</div>
+            <div class="mem-face mem-back border-2 shadow-md" style="border-color: var(--accent-primary);">
+              <img src="${c.photo}" alt="${c.name}" onerror="this.src='${FALLBACK_PHOTO(c.name)}'" class="w-full h-full object-cover">
+              <div class="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[10px] font-bold px-1.5 py-1 truncate text-center">${c.name}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function flipMemCard(uid) {
+      if (memLock) return;
+      const el = document.getElementById("mc-" + uid);
+      if (!el || el.classList.contains("flipped") || el.classList.contains("matched")) return;
+      el.classList.add("flipped");
+      playTone(540, 0.05, "sine", 0.04);
+      memFlipped.push(memCards.find(c => c.uid === uid));
+      if (memFlipped.length === 2) {
+        memMoves++;
+        document.getElementById("memMoves").textContent = memMoves;
+        const [a, b] = memFlipped;
+        if (a.id === b.id) {
+          document.getElementById("mc-" + a.uid).classList.add("matched");
+          document.getElementById("mc-" + b.uid).classList.add("matched");
+          memMatched++;
+          document.getElementById("memMatches").textContent = `${memMatched}/${memPairs}`;
+          memFlipped = [];
+          playSuccessChord();
+          if (memMatched === memPairs) { launchConfetti(); showToast(`Xuất sắc! Hoàn thành trong ${memMoves} lượt!`); }
+        } else {
+          memLock = true;
+          setTimeout(() => {
+            document.getElementById("mc-" + a.uid).classList.remove("flipped");
+            document.getElementById("mc-" + b.uid).classList.remove("flipped");
+            memFlipped = []; memLock = false;
+          }, 720);
+        }
+      }
+    }
+
+    /* --- GAME 3: SPIN WHEEL --- */
+    let wheelAngle = 0, wheelSpinning = false;
+    function drawWheel() {
+      const c = document.getElementById("wheelCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const r = c.width / 2;
+      const n = dishes.length;
+      const arc = (Math.PI * 2) / n;
+      const palette = ["#C85A32", "#D97706", "#0F766E", "#BE123C", "#6D28D9", "#EA580C", "#0D9488"];
+      ctx.clearRect(0, 0, c.width, c.height);
+      dishes.forEach((d, i) => {
+        const start = wheelAngle + i * arc;
+        ctx.beginPath();
+        ctx.moveTo(r, r);
+        ctx.arc(r, r, r - 6, start, start + arc);
+        ctx.closePath();
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.fill();
+        ctx.strokeStyle = "#FAF6F0";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(r, r);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(d.name.slice(0, 14), r - 18, 4);
+        ctx.restore();
+      });
+      ctx.beginPath();
+      ctx.arc(r, r, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "#1E1916";
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("GO", r, r + 4);
+    }
+
+    function spinWheel() {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      const spinDist = Math.PI * 10 + Math.random() * Math.PI * 4;
+      const startAngle = wheelAngle;
+      const startTime = performance.now();
+      const dur = 3600;
+      function anim(now) {
+        const t = Math.min(1, (now - startTime) / dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + spinDist * ease;
+        drawWheel();
+        if (t < 1) requestAnimationFrame(anim);
+        else {
+          wheelSpinning = false;
+          const n = dishes.length;
+          const arc = (Math.PI * 2) / n;
+          const norm = ((-Math.PI / 2 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const win = dishes[Math.floor(norm / arc) % n];
+          playSuccessChord();
+          launchConfetti();
+          document.getElementById("wheelWinnerCard").innerHTML = `
+            <span class="font-mono-tech text-xs font-bold uppercase" style="color: var(--accent-primary);">KẾT QUẢ CHỐT ĐƠN</span>
+            <div class="rounded-2xl overflow-hidden h-44 my-2">
+              <img src="${win.photo}" alt="${win.name}" onerror="this.src='${FALLBACK_PHOTO(win.name)}'" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-editorial text-3xl">${win.name}</h3>
+            <div class="font-mono-tech text-sm font-bold" style="color: var(--accent-emerald);">${formatVND(win.price)} • ★ ${calcAvg(win)}/10</div>
+            <div class="flex justify-center gap-2 pt-2">
+              <button type="button" onclick="toggleTrayItem('${win.id}')" class="v-btn text-xs">+ Thêm vào Khay</button>
+              <button type="button" onclick="openDishModal('${win.id}')" class="v-btn v-btn-primary text-xs">Xem Hồ Sơ</button>
+            </div>
+          `;
+        }
+      }
+      requestAnimationFrame(anim);
+    }
+
+    /* --- GAME 4: 1V1 KNOCKOUT BRACKET --- */
+    let brPool = [], brNext = [], brMatchIdx = 0, brRoundName = "VÒNG TỨ KẾT";
+    function initBracket() {
+      const shuf = [...dishes].sort(() => Math.random() - 0.5);
+      brPool = shuf.length >= 8 ? shuf.slice(0, 8) : shuf.slice(0, 4);
+      brNext = []; brMatchIdx = 0;
+      brRoundName = brPool.length === 8 ? "VÒNG TỨ KẾT (TOP 8)" : "VÒNG BÁN KẾT (TOP 4)";
+      renderBracket();
+    }
+    function renderBracket() {
+      const panel = document.getElementById("gamePanel-bracket");
+      if (!brPool.length) { initBracket(); return; }
+      if (brPool.length === 1) {
+        const champ = brPool[0];
+        panel.innerHTML = `
+          <div class="text-center py-4 space-y-4 max-w-md mx-auto">
+            <span class="font-mono-tech text-xs px-4 py-1.5 rounded-full font-bold text-white inline-block" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">👑 QUÁN QUÂN ĐẤU TRƯỜNG LỚP 9/1</span>
+            <div class="rounded-[24px] overflow-hidden h-56 border-2 shadow-xl" style="border-color: var(--accent-primary);">
+              <img src="${champ.photo}" alt="${champ.name}" onerror="this.src='${FALLBACK_PHOTO(champ.name)}'" class="w-full h-full object-cover">
+            </div>
+            <h2 class="font-editorial text-4xl">${champ.name}</h2>
+            <p class="text-sm font-medium" style="color: var(--text-secondary);">${champ.note}</p>
+            <div class="flex justify-center gap-2.5">
+              <button type="button" onclick="toggleTrayItem('${champ.id}')" class="v-btn text-xs">+ Khay</button>
+              <button type="button" onclick="initBracket()" class="v-btn v-btn-primary text-xs">Đấu giải mới</button>
+            </div>
+          </div>`;
+        return;
+      }
+      const d1 = brPool[brMatchIdx * 2], d2 = brPool[brMatchIdx * 2 + 1];
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="font-mono-tech text-xs font-bold px-3 py-1 rounded-full" style="background: rgba(200,90,50,0.12); color: var(--accent-primary);">${brRoundName} • TRẬN ${brMatchIdx + 1}/${brPool.length / 2}</span>
+            <h2 class="font-editorial text-3xl mt-1.5">Bạn Bình Chọn Món Nào Đi Tiếp?</h2>
+          </div>
+          <button type="button" onclick="initBracket()" class="v-btn !py-1.5 !px-3.5 text-xs">Bốc thăm lại</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+          ${[d1, d2].map((d, side) => `
+            <div onclick="pickBracketWinner(${side})" class="md:col-span-5 vision-glass rounded-[24px] p-3.5 cursor-pointer group hover:-translate-y-1.5 border-2 border-transparent hover:border-[#C85A32]">
+              <div class="relative h-52 rounded-[18px] overflow-hidden mb-3">
+                <img src="${d.photo}" alt="${d.name}" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2.5 left-3 font-mono-tech text-sm font-bold text-amber-300">${formatVND(d.price)}</span>
+                <span class="absolute bottom-2.5 right-3 font-mono-tech text-xs font-bold px-2.5 py-0.5 rounded-full text-white" style="background:#C85A32;">★ ${calcAvg(d)}</span>
+              </div>
+              <h3 class="font-editorial text-2xl sm:text-3xl leading-tight mb-1">${d.name}</h3>
+              <p class="text-xs font-medium line-clamp-2 mb-3" style="color: var(--text-secondary);">${d.note}</p>
+              <div class="v-btn v-btn-primary w-full !py-2 text-xs sm:text-sm">Chọn món này &rarr;</div>
+            </div>
+          `).join(`<div class="md:col-span-1 flex justify-center"><span class="w-11 h-11 rounded-full flex items-center justify-center font-mono-tech font-extrabold text-sm text-white shadow-lg" style="background: linear-gradient(135deg, #E07A5F, #C85A32);">VS</span></div>`)}
+        </div>`;
+    }
+    function pickBracketWinner(side) {
+      brNext.push(brPool[brMatchIdx * 2 + side]);
+      brMatchIdx++;
+      playTone(680, 0.08, "triangle", 0.05);
+      if (brMatchIdx >= brPool.length / 2) {
+        brPool = brNext; brNext = []; brMatchIdx = 0;
+        if (brPool.length === 4) brRoundName = "VÒNG BÁN KẾT (TOP 4)";
+        else if (brPool.length === 2) brRoundName = "TRẬN CHUNG KẾT 🏆";
+        else if (brPool.length === 1) { playSuccessChord(); launchConfetti(); }
+      }
+      renderBracket();
+    }
+
+    /* ========================================================================
+       9. MODALS, MEAL TRAY, COMMAND PALETTE & PRESENTER MODE
+       ======================================================================== */
+    function openDishModal(id) {
+      const d = dishes.find(x => x.id === id);
+      if (!d) return;
+      const inTray = mealTray.includes(d.id);
+      const fl = d.flavors || { rich: 85, spicy: 40, crispy: 60, fresh: 80 };
+      document.getElementById("dishModalBody").innerHTML = `
+        <div class="space-y-4">
+          <div class="relative rounded-[22px] overflow-hidden h-56 sm:h-64">
+            <img src="${d.photo}" alt="${d.name}" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-full h-full object-cover">
+            <button type="button" onclick="closeDishModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/65 text-white text-xl font-bold flex items-center justify-center">&times;</button>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+              <div>
+                <div class="font-mono-tech text-xs font-bold text-amber-200">${d.region} • ${d.category}</div>
+                <h2 class="font-editorial text-3xl sm:text-4xl leading-none mt-1">${d.name}</h2>
+              </div>
+              <span class="font-mono-tech text-base font-bold px-3 py-1 rounded-full" style="background:#C85A32;">★ ${calcAvg(d)}</span>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base font-medium leading-relaxed" style="color: var(--text-secondary);">${d.note}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${[["Đậm đà", fl.rich, "#C85A32"], ["Cay nhẹ", fl.spicy, "#BE123C"], ["Độ giòn", fl.crispy, "#D97706"], ["Thanh mát", fl.fresh, "#0F766E"]].map(([l, v, c]) => `
+              <div class="p-3 rounded-2xl border" style="background: var(--surface-subtle); border-color: var(--glass-border);">
+                <div class="flex justify-between text-xs font-bold mb-1.5"><span>${l}</span><span class="font-mono-tech">${v}%</span></div>
+                <div class="h-2 rounded-full overflow-hidden" style="background: rgba(0,0,0,0.1);"><div class="h-full rounded-full" style="width:${v}%; background:${c};"></div></div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--glass-border-strong);">
+            <div class="font-mono-tech text-lg font-extrabold" style="color: var(--accent-primary);">${formatVND(d.price)}</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleTrayItem('${d.id}');openDishModal('${d.id}')" class="v-btn text-xs">${inTray ? '✓ Đã trong Khay' : '+ Thêm vào Khay'}</button>
+              <button type="button" onclick="closeDishModal();openZineDirectly()" class="v-btn text-xs">Đọc Tạp chí 3D</button>
+              <button type="button" onclick="closeDishModal();switchTab('sheet')" class="v-btn v-btn-primary text-xs">Chấm điểm</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const m = document.getElementById("dishModal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+      playTone(620, 0.05, "sine", 0.04);
+    }
+    function closeDishModal() {
+      const m = document.getElementById("dishModal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    document.getElementById("dishModal").addEventListener("click", e => { if (e.target.id === "dishModal") closeDishModal(); });
+
+    function openAddModal() {
+      const m = document.getElementById("addDishModal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeAddModal() {
+      const m = document.getElementById("addDishModal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    document.getElementById("addDishModal").addEventListener("click", e => { if (e.target.id === "addDishModal") closeAddModal(); });
+    document.getElementById("addDishForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("newDishName").value.trim();
+      const cat = document.getElementById("newDishCat").value;
+      const price = Math.max(5000, Number(document.getElementById("newDishPrice").value) || 30000);
+      const region = document.getElementById("newDishRegion").value.trim() || "Việt Nam";
+      const photo = document.getElementById("newDishPhoto").value.trim() || FALLBACK_PHOTO(name);
+      const note = document.getElementById("newDishNote").value.trim();
+      dishes.unshift({
+        id: "dish_" + Date.now(), name, category: cat, region, price,
+        taste: 9.0, presentation: 9.0, value: 9.0, photo, tags: ["Mới thêm", cat], note,
+        flavors: { rich: 85, spicy: 45, crispy: 65, fresh: 80 }
+      });
+      e.target.reset();
+      closeAddModal();
+      syncEverything();
+      playSuccessChord();
+      showToast(`Đã thêm "${name}" vào toàn bộ Triển lãm!`);
+    });
+
+    /* Like & Meal Tray */
+    function toggleLike(id) {
+      if (likedDishes.has(id)) likedDishes.delete(id); else likedDishes.add(id);
+      playTone(likedDishes.has(id) ? 740 : 420, 0.05, "sine", 0.04);
+      renderGallery();
+    }
+    function toggleTrayItem(id) {
+      const idx = mealTray.indexOf(id);
+      const d = dishes.find(x => x.id === id);
+      if (idx >= 0) { mealTray.splice(idx, 1); playTone(400, 0.05, "sine", 0.04); if (d) showToast(`Đã bỏ "${d.name}" khỏi Khay`); }
+      else { mealTray.push(id); playTone(680, 0.07, "triangle", 0.05); if (d) showToast(`Đã thêm "${d.name}" vào Khay!`); }
+      renderTray(); renderHeroSpotlight(); renderMoodMatcher(); renderGallery();
+    }
+    function openMealTray() {
+      renderTray();
+      document.getElementById("mealTrayBackdrop").classList.remove("hidden");
+      document.getElementById("mealTrayDrawer").classList.add("open");
+    }
+    function closeMealTray() {
+      document.getElementById("mealTrayBackdrop").classList.add("hidden");
+      document.getElementById("mealTrayDrawer").classList.remove("open");
+    }
+    function clearMealTray() {
+      mealTray = [];
+      renderTray(); renderHeroSpotlight(); renderMoodMatcher(); renderGallery();
+      showToast("Đã làm trống Khay ẩm thực");
+    }
+    function renderTray() {
+      mealTray = mealTray.filter(id => dishes.some(d => d.id === id));
+      document.getElementById("trayCountBadge").textContent = mealTray.length;
+      const selected = mealTray.map(id => dishes.find(d => d.id === id)).filter(Boolean);
+      const totalCost = selected.reduce((s, d) => s + Number(d.price), 0);
+      const pct = Math.min(100, Math.round((totalCost / Math.max(1, budgetLimit)) * 100));
+      const over = totalCost > budgetLimit;
+      document.getElementById("budgetValLabel").textContent = formatVND(budgetLimit);
+      document.getElementById("trayTotalCost").textContent = formatVND(totalCost);
+      const bar = document.getElementById("budgetProgressBar");
+      bar.style.width = pct + "%";
+      bar.style.background = over ? "#BE123C" : "linear-gradient(90deg, #0F766E, #E07A5F)";
+      document.getElementById("budgetStatusText").innerHTML = over
+        ? `<span style="color:#BE123C;">Vượt ngân sách ${formatVND(totalCost - budgetLimit)}</span><span>${pct}%</span>`
+        : `<span style="color:var(--accent-emerald);">Còn dư ${formatVND(budgetLimit - totalCost)}</span><span>${pct}%</span>`;
+
+      document.getElementById("mealTrayItems").innerHTML = selected.length ? selected.map(d => `
+        <div class="flex items-center gap-3 p-2.5 rounded-2xl border" style="background: var(--glass-surface); border-color: var(--glass-border-strong);">
+          <img src="${d.photo}" alt="${d.name}" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-11 h-11 rounded-xl object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-extrabold truncate">${d.name}</div>
+            <div class="font-mono-tech text-xs font-bold" style="color: var(--accent-primary);">${formatVND(d.price)} • ★ ${calcAvg(d)}</div>
+          </div>
+          <button type="button" onclick="toggleTrayItem('${d.id}')" class="px-2 py-1 text-base font-bold" style="color: var(--accent-rose);">&times;</button>
+        </div>
+      `).join("") : `<div class="p-6 text-center text-xs sm:text-sm font-semibold rounded-2xl border border-dashed" style="border-color: var(--glass-border-strong); color: var(--text-muted);">Khay đang trống. Bấm <strong>+ Khay</strong> ở món bất kỳ để lên thực đơn dự toán!</div>`;
+    }
+    function copyTraySummary() {
+      const selected = mealTray.map(id => dishes.find(d => d.id === id)).filter(Boolean);
+      if (!selected.length) { showToast("Hãy thêm ít nhất 1 món vào Khay!"); return; }
+      const total = selected.reduce((s, d) => s + Number(d.price), 0);
+      const lines = [
+        "🍽️ THỰC ĐƠN FLAVOR ATLAS — Nguyễn Đình Vũ (Lớp 9/1)",
+        ...selected.map((d, i) => `${i + 1}. ${d.name} — ${formatVND(d.price)} (★ ${calcAvg(d)}/10)`),
+        `👉 Tổng cộng: ${formatVND(total)} / Ngân sách: ${formatVND(budgetLimit)}`
+      ];
+      copyTextSafe(lines.join("\n"), "Đã sao chép Thực đơn Khay ẩm thực!");
+    }
+    document.getElementById("trayTriggerBtn").addEventListener("click", openMealTray);
+    document.getElementById("mealTrayBackdrop").addEventListener("click", closeMealTray);
+    document.getElementById("budgetSlider").addEventListener("input", e => { budgetLimit = Number(e.target.value); renderTray(); });
+
+    /* Command Palette */
+    function openCmdPalette() {
+      const m = document.getElementById("cmdPaletteModal");
+      const inp = document.getElementById("cmdInput");
+      m.classList.remove("hidden"); m.classList.add("flex");
+      inp.value = ""; renderCmdResults("");
+      setTimeout(() => inp.focus(), 40);
+    }
+    function closeCmdPalette() {
+      const m = document.getElementById("cmdPaletteModal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function renderCmdResults(query) {
+      const q = query.trim().toLowerCase();
+      const actions = [
+        { label: "Khám phá Tổng Quan • Landing Page", tag: "TAB", run: () => switchTab("landing") },
+        { label: "Mở Sơ Đồ Tư Duy 2.0 (Xuất SVG)", tag: "MINDMAP", run: () => switchTab("mindmap") },
+        { label: "Đọc Tạp Chí Lật Trang 3D", tag: "3D ZINE", run: () => openZineDirectly() },
+        { label: "So Sánh Đối Đầu 2 Món (VS)", tag: "TOOL", run: () => { switchTab("gallery"); setGalleryMode("compare"); } },
+        { label: "Bảng Tính & 3 Biểu Đồ Live", tag: "DATA", run: () => switchTab("sheet") },
+        { label: "Chơi Đấu Trường 1v1 (Lớp 9/1)", tag: "GAME", run: () => { switchTab("games"); setGameMode("bracket"); } },
+        { label: "Mở Khay Ẩm Thực & Ngân sách", tag: "TRAY", run: () => openMealTray() },
+        { label: "Bật / Tắt Chế Độ Thuyết Trình", tag: "PRESENT", run: () => togglePresenterMode() }
+      ];
+      const mAct = actions.filter(a => !q || a.label.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q));
+      const mDish = dishes.filter(d => !q || d.name.toLowerCase().includes(q) || (d.region || "").toLowerCase().includes(q)).slice(0, 5);
+      window._cmdFns = [];
+      let html = "";
+      mAct.forEach(a => {
+        const i = window._cmdFns.push(a.run) - 1;
+        html += `<button type="button" onclick="closeCmdPalette();window._cmdFns[${i}]()" class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between hover:bg-black/5 font-bold text-sm"><span>${a.label}</span><span class="font-mono-tech text-[10px] px-2 py-0.5 rounded" style="background:var(--surface-subtle);color:var(--accent-primary);">${a.tag}</span></button>`;
+      });
+      mDish.forEach(d => {
+        const i = window._cmdFns.push(() => openDishModal(d.id)) - 1;
+        html += `<button type="button" onclick="closeCmdPalette();window._cmdFns[${i}]()" class="w-full text-left px-3.5 py-2 rounded-xl flex items-center gap-3 hover:bg-black/5"><img src="${d.photo}" onerror="this.src='${FALLBACK_PHOTO(d.name)}'" class="w-8 h-8 rounded-lg object-cover"><div class="flex-1 min-w-0"><div class="font-extrabold text-sm truncate">${d.name}</div><div class="text-xs" style="color:var(--text-muted);">${d.region} • ${formatVND(d.price)}</div></div><span class="font-mono-tech text-xs font-bold" style="color:var(--accent-primary);">★ ${calcAvg(d)}</span></button>`;
+      });
+      document.getElementById("cmdResultsList").innerHTML = html || `<div class="p-5 text-center text-sm font-semibold" style="color:var(--text-muted);">Không có kết quả.</div>`;
+    }
+    document.getElementById("cmdTriggerBtn").addEventListener("click", openCmdPalette);
+    document.getElementById("cmdInput").addEventListener("input", e => renderCmdResults(e.target.value));
+    document.getElementById("cmdPaletteModal").addEventListener("click", e => { if (e.target.id === "cmdPaletteModal") closeCmdPalette(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); }
+      else if (e.key === "Escape") { closeCmdPalette(); closeMealTray(); closeDishModal(); closeAddModal(); }
+    });
+
+    /* Presenter Mode */
+    const PRESENTER_STEPS = [
+      { title: "BƯỚC 1/5 • MỞ ĐẦU", cue: "Chào cô & lớp 9/1! Giới thiệu FLAVOR ATLAS — Dự án Bài 7 Tin học 9 của Nguyễn Đình Vũ.", run: () => switchTab("landing") },
+      { title: "BƯỚC 2/5 • SƠ ĐỒ TƯ DUY", cue: "Trình bày Sơ đồ tư duy 2.0 đính kèm ảnh thật, văn bản & xuất tệp SVG.", run: () => switchTab("mindmap") },
+      { title: "BƯỚC 3/5 • TẠP CHÍ 3D", cue: "Lật trang Tạp chí 3D hiện đại thay sổ lưu niệm cũ & So sánh đối đầu 2 món.", run: () => openZineDirectly() },
+      { title: "BƯỚC 4/5 • BẢNG TÍNH & BIỂU ĐỒ", cue: "Sửa thử điểm trực tiếp trên bảng để biểu đồ tự cập nhật và xuất Excel (.CSV).", run: () => switchTab("sheet") },
+      { title: "BƯỚC 5/5 • TƯƠNG TÁC CẢ LỚP", cue: "Mời các bạn lớp 9/1 cùng chơi Đoán ảnh mờ, Vòng quay & Đấu trường 1v1!", run: () => { switchTab("games"); setGameMode("bracket"); } }
+    ];
+    let presenterOn = false, presenterStep = 0, presenterSec = 0, presenterTimer = null;
+    function togglePresenterMode() {
+      presenterOn = !presenterOn;
+      document.getElementById("presenterBar").classList.toggle("open", presenterOn);
+      clearInterval(presenterTimer);
+      if (presenterOn) {
+        presenterSec = 0; presenterStep = 0;
+        applyPresenterStep();
+        presenterTimer = setInterval(() => {
+          presenterSec++;
+          document.getElementById("presenterTimer").textContent =
+            String(Math.floor(presenterSec / 60)).padStart(2, "0") + ":" + String(presenterSec % 60).padStart(2, "0");
+        }, 1000);
+        showToast("Đã bật Chế độ Thuyết trình Bài 7!");
+      }
+    }
+    function stepPresenter(delta) {
+      presenterStep = (presenterStep + delta + PRESENTER_STEPS.length) % PRESENTER_STEPS.length;
+      applyPresenterStep();
+    }
+    function applyPresenterStep() {
+      const s = PRESENTER_STEPS[presenterStep];
+      document.getElementById("presenterStepTitle").textContent = s.title;
+      document.getElementById("presenterCueText").textContent = s.cue;
+      s.run();
+    }
+    document.getElementById("presenterToggleBtn").addEventListener("click", togglePresenterMode);
+
+    /* ========================================================================
+       10. SUNLIT BOKEH PARTICLES & SAFE BOOTSTRAP
+       ======================================================================== */
+    function initLuminousParticles() {
+      const c = document.getElementById("luminousCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      let w = 0, h = 0;
+      const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+      resize();
+      window.addEventListener("resize", resize);
+      const motes = Array.from({ length: 28 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: 2 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 0.3, vy: -0.14 - Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2, hue: [22, 36, 12, 44][Math.floor(Math.random() * 4)]
+      }));
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        const dark = document.documentElement.getAttribute("data-theme") === "obsidian";
+        motes.forEach(m => {
+          m.x += m.vx; m.y += m.vy; m.phase += 0.018;
+          if (m.y < -20) { m.y = h + 20; m.x = Math.random() * w; }
+          const a = (dark ? 0.22 : 0.32) * (0.45 + 0.55 * Math.sin(m.phase));
+          const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.2);
+          g.addColorStop(0, `hsla(${m.hue}, 88%, ${dark ? 70 : 62}%, ${a})`);
+          g.addColorStop(1, `hsla(${m.hue}, 88%, 62%, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 3.2, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function syncEverything() {
+      renderLanding();
+      renderMindMap();
+      renderGallery();
+      renderComparator();
+      renderZine();
+      renderSheet();
+      drawWheel();
+      renderTray();
+    }
+
+    let appBooted = false;
+    function bootApp() {
+      if (appBooted) return;
+      appBooted = true;
+      try {
+        initLuminousParticles();
+        setGalleryMode("grid");
+        setGameMode("quiz");
+        syncEverything();
+        startQuiz();
+        initMemory(6);
+        initBracket();
+        heroTimer = setInterval(() => {
+          if (document.getElementById("tab-landing").classList.contains("active")) {
+            heroSpotIdx = (heroSpotIdx + 1) % Math.min(5, dishes.length);
+            renderHeroSpotlight();
+          }
+        }, 6500);
+      } catch (err) {
+        console.error("Boot error:", err);
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (document.getElementById("tab-mindmap").classList.contains("active")) drawMindMapCables();
+    });
+    window.addEventListener("DOMContentLoaded", bootApp);
+    window.onload = bootApp;
+  </script>
+</body>
+</html>
